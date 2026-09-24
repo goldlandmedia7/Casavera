@@ -1,0 +1,89 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { SERVICES } from "../../data/services";
+import { SECTORS } from "../../data/sectors";
+import { PROJECTS } from "../../data/projects";
+import { ARTICLES } from "../../data/journal";
+import { TESTIMONIALS } from "../../data/site";
+
+const placeholders = TESTIMONIALS.filter((t) => t.placeholder).length;
+---
+
+<Layout
+  title="Admin — Content Management | Casavera Interiors"
+  description="Casavera content administration — pages, projects, journal, media, leads inbox, site settings and SEO portal for the studio team."
+  robots="noindex, nofollow"
+>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-16">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Admin" }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">Admin — private</p>
+      <h1 class="text-4xl md:text-5xl font-display mb-4">Content management</h1>
+      <p class="text-paper/65 max-w-2xl">Live inventory of everything on the site. Content lives in <code class="text-brass-light">src/data/*.ts</code> — edit a file, rebuild, done. No fake controls: every card below maps to a real file.</p>
+      <div class="mt-6">
+        <a href="/admin/seo" class="inline-block px-6 py-3 border border-paper/30 text-xs font-bold tracking-[0.16em] hover:border-paper">OPEN SEO PORTAL →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-14">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-5">
+      {[
+        { n: String(SERVICES.length), l: "Services", h: "/services" },
+        { n: String(SECTORS.length), l: "Sectors", h: "/sectors" },
+        { n: String(PROJECTS.length), l: "Projects", h: "/work" },
+        { n: String(ARTICLES.length), l: "Journal articles", h: "/journal" },
+      ].map((c) => (
+        <a href={c.h} class="border border-ink/12 bg-paper-soft p-6 hover:border-brass transition-colors">
+          <p class="font-display text-4xl mb-1">{c.n}</p>
+          <p class="eyebrow eyebrow-muted">{c.l}</p>
+        </a>
+      ))}
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+      <div class="border border-ink/12 p-7">
+        <h2 class="text-xl font-display mb-4">Content health</h2>
+        <ul class="space-y-3 text-[0.95rem] text-ink/75">
+          <li>— {placeholders} testimonial placeholders awaiting verified client words (<code>src/data/site.ts</code>).</li>
+          <li>— Project visuals are honest CSS concept studies; replace with consented photography per project.</li>
+          <li>— No invented awards, headcounts, revenues or certifications anywhere in content data.</li>
+          <li>— Contact form opens the visitor's email/WhatsApp — no silent fake success states.</li>
+        </ul>
+      </div>
+      <div class="border border-ink/12 p-7">
+        <h2 class="text-xl font-display mb-4">Leads inbox</h2>
+        <p class="text-ink/70 text-[0.95rem] leading-relaxed mb-4">
+          Browser-local demo inbox — enquiries composed on <a class="underline underline-offset-4" href="/contact">/contact</a> open in the
+          visitor's own email/WhatsApp. Connect a server endpoint (e.g. <code>/api/contact</code>) for persistent,
+          secure lead storage before running paid traffic.
+        </p>
+        <div id="leads-box" class="text-sm text-ink/60">No browser-local leads recorded on this device yet.</div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-10 border border-ink/12 p-7">
+      <h2 class="text-xl font-display mb-4">Edit map — file per area</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2 text-[0.95rem] text-ink/75">
+        <p><code>src/data/site.ts</code> — positioning, process, differentiators, testimonials, areas</p>
+        <p><code>src/data/services.ts</code> — all 8 service pages, capabilities, FAQs, SEO</p>
+        <p><code>src/data/sectors.ts</code> — all 6 sector pages and related links</p>
+        <p><code>src/data/projects.ts</code> — work archive, project stories, categories</p>
+        <p><code>src/data/journal.ts</code> — articles, categories, related links</p>
+        <p><code>src/pages/index.astro</code> — homepage sections and FAQs</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const box = document.getElementById("leads-box");
+    if (!box) return;
+    try {
+      const leads = JSON.parse(localStorage.getItem("casavera-leads") || "[]");
+      if (leads.length) box.textContent = `${leads.length} browser-local lead(s) on this device. Connect a backend before production.`;
+    } catch { /* empty */ }
+  })();
+</script>

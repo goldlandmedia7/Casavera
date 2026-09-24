@@ -1,0 +1,197 @@
+---
+/**
+ * CinematicVideoHero — reusable cinematic background combining two clips.
+ * Plays A → B → A… in a seamless crossfading loop.
+ * Use on about / work / services pages. NEVER on the landing page (index.astro).
+ *
+ * Props:
+ * - eyebrow: small label above title
+ * - title: hero heading
+ * - description: supporting copy
+ * - height: hero height class (default full cozy hero)
+ * - overlay: "dark" | "soft" — gradient strength
+ * - align: "left" | "center"
+ */
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  height?: string;
+  overlay?: "dark" | "soft";
+  align?: "left" | "center";
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  height = "min-h-[92vh]",
+  overlay = "dark",
+  align = "left",
+} = Astro.props;
+
+const VIDEO_A = "/videos/cinematic-arch-a.mp4";
+const VIDEO_B = "/videos/cinematic-arch-b.mp4";
+
+// Fixed cinematic palette — deliberately NOT theme tokens.
+// Theme tokens (ink/paper) flip in light mode, which washed the video out
+// and turned the text dark-on-dark. These hex stops stay identical in
+// both modes so the hero looks clearly visible everywhere.
+const overlayClass =
+  overlay === "soft"
+    ? "bg-gradient-to-b from-[#141110]/60 via-[#141110]/22 to-[#141110]"
+    : "bg-gradient-to-b from-[#141110]/78 via-[#141110]/34 to-[#141110]";
+
+const alignWrap =
+  align === "center" ? "items-center text-center mx-auto" : "items-start text-left";
+---
+
+<section class={`cinematic-hero relative overflow-hidden ${height} flex flex-col justify-end`} style="background:#141110;color:#F5EEDF;color-scheme:dark" aria-label={title}>
+  <!-- Combined cinematic background: two clips crossfading A → B → loop -->
+  <div class="absolute inset-0" data-cinematic-hero aria-hidden="true">
+    <video
+      data-clip-a
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100"
+      style="filter:saturate(1.12) contrast(1.07) brightness(1.03)"
+      src={VIDEO_A}
+      autoplay
+      muted
+      playsinline
+      preload="metadata"
+    ></video>
+    <video
+      data-clip-b
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0"
+      style="filter:saturate(1.12) contrast(1.07) brightness(1.03)"
+      src={VIDEO_B}
+      muted
+      playsinline
+      preload="metadata"
+    ></video>
+    <!-- Readability overlay (fixed dark stops — identical in light & dark mode) -->
+    <div class={`absolute inset-0 ${overlayClass}`}></div>
+    <!-- Side shade for text legibility + bottom blend into next section -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#141110]/45 via-transparent to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#141110] to-transparent"></div>
+  </div>
+
+  <!-- Foreground content (stays above video) -->
+  <div class="relative z-10 w-full px-5 md:px-10 pt-36 pb-16 md:pb-20">
+    <div class={`max-w-7xl mx-auto flex flex-col ${alignWrap}`}>
+      <!-- Breadcrumbs / kicker slot -->
+      <slot name="top" />
+      {eyebrow && <p class="eyebrow mt-10 mb-4" style="color:#D3AC74">{eyebrow}</p>}
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6" style="color:#F5EEDF;text-shadow:0 2px 28px rgba(0,0,0,0.55)">{title}</h1>
+      {description && (
+        <p class="max-w-2xl text-lg font-light leading-relaxed" style="color:rgba(245,238,223,0.82);text-shadow:0 1px 16px rgba(0,0,0,0.5)">{description}</p>
+      )}
+      <slot name="actions" />
+      <slot />
+    </div>
+  </div>
+
+  <!-- Motion + pause controls -->
+  <div class="absolute z-10 bottom-5 right-5 md:bottom-8 md:right-10 flex gap-2">
+    <button
+      type="button"
+      data-hero-toggle
+      aria-label="Pause background video"
+      class="rounded-full w-11 h-11 flex items-center justify-center transition"
+      style="background:rgba(20,17,16,0.45);border:1px solid rgba(245,238,223,0.28);color:rgba(245,238,223,0.85);backdrop-filter:blur(14px)"
+    >
+      <span data-hero-icon-pause aria-hidden="true">❚❚</span>
+      <span data-hero-icon-play aria-hidden="true" class="hidden">▶</span>
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const roots = Array.from(document.querySelectorAll("[data-cinematic-hero]"));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    roots.forEach((root) => {
+      const section = root.closest("section") || root.parentElement;
+      const a = root.querySelector("[data-clip-a]");
+      const b = root.querySelector("[data-clip-b]");
+      const toggle = section ? section.querySelector("[data-hero-toggle]") : null;
+      const iconPause = section ? section.querySelector("[data-hero-icon-pause]") : null;
+      const iconPlay = section ? section.querySelector("[data-hero-icon-play]") : null;
+      if (!(a instanceof HTMLVideoElement) || !(b instanceof HTMLVideoElement)) return;
+
+      let paused = false;
+      let active = a;
+      let standby = b;
+
+      const showPlaying = () => {
+        if (iconPause) iconPause.classList.remove("hidden");
+        if (iconPlay) iconPlay.classList.add("hidden");
+        if (toggle) toggle.setAttribute("aria-label", "Pause background video");
+      };
+      const showPaused = () => {
+        if (iconPause) iconPause.classList.add("hidden");
+        if (iconPlay) iconPlay.classList.remove("hidden");
+        if (toggle) toggle.setAttribute("aria-label", "Play background video");
+      };
+
+      // Reduced motion: freeze on first frame of clip A, no autoplay.
+      if (reduceMotion) {
+        a.autoplay = false;
+        a.pause();
+        showPaused();
+        paused = true;
+      } else {
+        a.muted = true;
+        b.muted = true;
+        const tryPlay = (v) => v.play().catch(() => {});
+        tryPlay(a);
+        // Preload B quietly so the switch is seamless.
+        b.load();
+      }
+
+      const crossfadeTo = (next, current) => {
+        next.currentTime = 0;
+        next.play().catch(() => {});
+        next.classList.remove("opacity-0");
+        next.classList.add("opacity-100");
+        current.classList.remove("opacity-100");
+        current.classList.add("opacity-0");
+        active = next;
+        standby = current;
+      };
+
+      a.addEventListener("ended", () => { if (!paused) crossfadeTo(b, a); });
+      b.addEventListener("ended", () => { if (!paused) crossfadeTo(a, b); });
+
+      // Pause offscreen videos to save battery / bandwidth.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (paused || reduceMotion) return;
+            if (e.isIntersecting) active.play().catch(() => {});
+            else active.pause();
+          });
+        }, { threshold: 0.05 }).observe(section || root);
+      }
+
+      if (toggle) {
+        toggle.addEventListener("click", () => {
+          paused = !paused;
+          if (paused) {
+            active.pause();
+            showPaused();
+          } else if (!reduceMotion) {
+            active.play().catch(() => {});
+            showPlaying();
+          } else {
+            // Reduced-motion users: single tap plays current clip once.
+            active.play().catch(() => {});
+            showPlaying();
+            paused = false;
+          }
+        });
+      }
+    });
+  })();
+</script>

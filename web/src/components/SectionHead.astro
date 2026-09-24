@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  text?: string;
+  link?: { label: string; href: string };
+  dark?: boolean;
+}
+
+const { eyebrow, title, text, link, dark = false } = Astro.props;
+---
+
+<div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12 md:mb-16">
+  <div class="max-w-2xl">
+    <p class:list={["eyebrow mb-4", dark ? "text-brass-light" : "text-brass-deep"]}>{eyebrow}</p>
+    <h2 class="text-3xl md:text-5xl font-display leading-[1.08]">{title}</h2>
+  </div>
+  <div class="max-w-md">
+    {text && <p class:list={["leading-relaxed", dark ? "text-paper/70" : "text-ink/70"]}>{text}</p>}
+    {link && (
+      <a href={link.href} class:list={["inline-block mt-4 text-xs font-bold tracking-[0.18em] underline underline-offset-8", dark ? "text-paper hover:text-brass-light" : "text-ink hover:text-brass-deep"]}>
+        {link.label} →
+      </a>
+    )}
+  </div>
+</div>

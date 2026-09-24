@@ -1,0 +1,53 @@
+---
+import { SITE } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  robots?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumb?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  robots = "index, follow",
+  ogImage = "/logo.png",
+  ogType = "website",
+  schema,
+  breadcrumb,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, SITE.url).toString();
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={robots} />
+<meta name="generator" content={Astro.generator} />
+
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:type" content={ogType} />
+<meta property="og:image" content={new URL(ogImage, SITE.url).toString()} />
+<meta property="og:locale" content="en_AE" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(ogImage, SITE.url).toString()} />
+
+{breadcrumb && <meta name="breadcrumb" content={breadcrumb} />}
+
+{schemas.map((s) => (
+  <script type="application/ld+json" set:html={JSON.stringify(s)} />
+))}

@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: var(--theme-ink);
+  --color-ink-soft: var(--theme-ink-soft);
+  --color-paper: var(--theme-paper);
+  --color-paper-soft: var(--theme-paper-soft);
+  --color-brass: var(--theme-brass);
+  --color-brass-light: var(--theme-brass-light);
+  --color-brass-deep: var(--theme-brass-deep);
+  --color-walnut: #4A3627;
+  --color-pine: #2B342C;
+  --color-stone: #8A8175;
+  --color-line: rgba(28, 26, 23, 0.14);
+  --color-line-light: rgba(241, 233, 216, 0.16);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+:root, html[data-theme="dark"] {
+  --theme-ink: #1C1A17;
+  --theme-ink-soft: #2A2620;
+  --theme-paper: #F1E9D8;
+  --theme-paper-soft: #FBF8F2;
+  --theme-brass: #A6784B;
+  --theme-brass-light: #C9A26C;
+  --theme-brass-deep: #7E5A34;
+}
+
+html[data-theme="light"] {
+  --theme-ink: #FBF8F2;
+  --theme-ink-soft: #F1E9D8;
+  --theme-paper: #1C1A17;
+  --theme-paper-soft: #2A2620;
+  --theme-brass: #A6784B;
+  --theme-brass-light: #7E5A34;
+  --theme-brass-deep: #C9A26C;
+}
+
+
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased selection:bg-brass selection:text-paper;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-light;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-paper-soft);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Skip link for keyboard users */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Editorial eyebrow label */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow-muted {
+    opacity: 0.55;
+  }
+
+  /* Thin architectural rule */
+  .rule {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.18;
+  }
+
+  /* Warm glass — nav, filters, floating utilities only */
+  .glass-warm {
+    background: rgba(28, 26, 23, 0.32);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid rgba(241, 233, 216, 0.14);
+  }
+  .glass-paper {
+    background: rgba(251, 248, 242, 0.72);
+    backdrop-filter: blur(14px) saturate(1.05);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    border: 1px solid rgba(28, 26, 23, 0.1);
+  }
+
+  /* Concept visual — honest CSS/SVG placeholder, never fake photography */
+  .concept-visual {
+    position: relative;
+    overflow: hidden;
+    background: rgba(28, 26, 23, 0.2);
+    border: 1px solid rgba(241, 233, 216, 0.15);
+  }
+  .concept-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(241, 233, 216, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(241, 233, 216, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(80% 80% at 50% 40%, black 30%, transparent 100%);
+  }
+  .concept-visual-light {
+    background: rgba(28, 26, 23, 0.2);
+    border: 1px solid rgba(241, 233, 216, 0.15);
+  }
+  .concept-visual-light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(241, 233, 216, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(241, 233, 216, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(80% 80% at 50% 40%, black 30%, transparent 100%);
+  }
+
+  /* Native disclosure rows (FAQ / capabilities) */
+  details.disclosure {
+    border-top: 1px solid var(--color-line);
+  }
+  details.disclosure:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  details.disclosure summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+  }
+  details.disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+  details.disclosure summary .plus {
+    flex: none;
+    font-family: var(--font-sans);
+    color: var(--color-brass);
+  }
+  details.disclosure[open] summary .plus {
+    transform: rotate(45deg);
+  }
+  .on-dark details.disclosure {
+    border-color: var(--color-line-light);
+  }
+}
+
+/* Subtle entrance — CSS first, respects reduced motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 22%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    animation: none;
+  }
+}

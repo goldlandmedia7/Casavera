@@ -1,0 +1,106 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqList from "../../components/FaqList.astro";
+import CTA from "../../components/CTA.astro";
+import { ARTICLES } from "../../data/journal";
+
+export function getStaticPaths() {
+  return ARTICLES.map((a) => ({ params: { slug: a.slug }, props: { slug: a.slug } }));
+}
+
+const { slug } = Astro.props;
+const article = ARTICLES.find((a) => a.slug === slug)!;
+const related = ARTICLES.filter((a) => a.slug !== slug).slice(0, 2);
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.date,
+    author: { "@type": "Organization", name: "Casavera Interiors", url: "https://casavera-interiors.ae" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://casavera-interiors.ae/" },
+      { "@type": "ListItem", position: 2, name: "Journal", item: "https://casavera-interiors.ae/journal" },
+      { "@type": "ListItem", position: 3, name: article.title },
+    ],
+  },
+];
+---
+
+<Layout title={article.seoTitle} description={article.seoDescription} ogType="article" schema={schema}>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-16">
+    <div class="max-w-4xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Journal", href: "/journal" }, { label: article.category }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">{article.category} · {article.reading} · {article.date}</p>
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] mb-5">{article.title}</h1>
+      <p class="text-paper/70 text-lg font-light leading-relaxed">{article.subtitle}</p>
+    </div>
+  </section>
+
+  <article class="bg-paper text-ink px-5 md:px-10 py-14">
+    <div class="max-w-3xl mx-auto">
+      {article.body.slice(0, 2).map((p) => (
+        <p class="text-ink/80 leading-[1.85] mb-6 text-[1.05rem]">{p}</p>
+      ))}
+      {article.pull && (
+        <blockquote class="border-l-2 border-brass pl-6 my-10 font-display text-2xl md:text-3xl leading-snug">
+          “{article.pull}”
+        </blockquote>
+      )}
+      {article.body.slice(2).map((p) => (
+        <p class="text-ink/80 leading-[1.85] mb-6 text-[1.05rem]">{p}</p>
+      ))}
+
+      {article.faqs && article.faqs.length > 0 && (
+        <div class="mt-12">
+          <h2 class="text-2xl font-display mb-4">Questions this raises</h2>
+          <FaqList items={article.faqs} />
+        </div>
+      )}
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
+        <div class="border border-ink/12 p-6">
+          <h2 class="eyebrow eyebrow-muted mb-3">Related services</h2>
+          <ul class="space-y-2">
+            {article.relatedServices.map((s) => (
+              <li><a href={s.href} class="underline underline-offset-4 hover:text-brass-deep">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="border border-ink/12 p-6">
+          <h2 class="eyebrow eyebrow-muted mb-3">Related sectors</h2>
+          <ul class="space-y-2">
+            {article.relatedSectors.map((s) => (
+              <li><a href={s.href} class="underline underline-offset-4 hover:text-brass-deep">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-display mt-14 mb-6">Keep reading</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {related.map((a) => (
+          <a href={`/journal/${a.slug}`} class="group border-t border-ink/15 pt-4">
+            <p class="eyebrow text-brass-deep mb-2">{a.category}</p>
+            <h3 class="font-display text-lg group-hover:text-brass-deep transition-colors">{a.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </article>
+
+  <CTA
+    eyebrow="Journal"
+    title="Apply this to your rooms."
+    text="Bring the article that resonated — we will walk your plans through the same principles at consultation."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "ALL ARTICLES", href: "/journal" }}
+  />
+</Layout>

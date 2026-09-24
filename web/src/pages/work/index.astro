@@ -1,0 +1,96 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CTA from "../../components/CTA.astro";
+import { PROJECTS, WORK_CATEGORIES } from "../../data/projects";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Selected Work — Casavera Interiors",
+  url: "https://casavera-interiors.ae/work",
+};
+---
+
+<Layout
+  title="Selected Work — Interiors & Fit-Out Dubai | Casavera"
+  description="Selected Casavera work across Dubai — villas, apartments, offices, retail, restaurants. One team from drawing to delivery, documented on request."
+  schema={schema}
+>
+  <CinematicVideoHero
+    eyebrow="Work — Dubai, UAE"
+    title="Spaces shaped, delivered, handed over."
+    description="A growing archive of residences, workplaces and commercial rooms — each carried by the same in-house team from drawing to delivery. Visuals shown are illustrative concept studies; full project photography is shared with client consent on request."
+    height="min-h-[88vh]"
+  >
+    <div slot="top">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Work" }]} />
+    </div>
+  </CinematicVideoHero>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap gap-2 mb-12" role="group" aria-label="Filter projects">
+        {WORK_CATEGORIES.map((c, i) => (
+          <button
+            data-filter={c}
+            class:list={[
+              "filter-btn text-xs tracking-[0.12em] uppercase border px-4 py-2 transition-colors",
+              i === 0 ? "bg-ink text-paper border-ink" : "border-ink/20 text-ink/70 hover:border-ink",
+            ]}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+        {PROJECTS.map((p, i) => (
+          <div data-cats={p.category.join("|")} class="project-item">
+            <ProjectCard project={p} stagger={i % 2 === 1} />
+          </div>
+        ))}
+      </div>
+
+      <p id="no-results" class="hidden text-ink/60 mt-8">No projects in this category yet — the archive grows as consented documentation is released.</p>
+    </div>
+  </section>
+
+  <CTA
+    dark={false}
+    eyebrow="Your project"
+    title="The next entry could be yours."
+    text="Tell us how the space should live and work. We will propose an honest scope — and deliver it like it carries our name, because it will."
+    primary={{ label: "START A PROJECT", href: "/contact" }}
+    secondary={{ label: "EXPLORE SERVICES", href: "/services" }}
+  />
+</Layout>
+
+<script is:inline>
+  (() => {
+    const btns = Array.from(document.querySelectorAll(".filter-btn"));
+    const items = Array.from(document.querySelectorAll(".project-item"));
+    const empty = document.getElementById("no-results");
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x) => {
+          x.classList.remove("bg-ink", "text-paper", "border-ink");
+          x.classList.add("border-ink/20", "text-ink/70");
+        });
+        b.classList.add("bg-ink", "text-paper", "border-ink");
+        b.classList.remove("border-ink/20", "text-ink/70");
+        const f = b.getAttribute("data-filter") || "All";
+        let visible = 0;
+        items.forEach((it) => {
+          const cats = (it.getAttribute("data-cats") || "").split("|");
+          const show = f === "All" || cats.includes(f);
+          it.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        if (empty) empty.classList.toggle("hidden", visible > 0);
+      })
+    );
+  })();
+</script>

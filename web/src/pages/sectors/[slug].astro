@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqList from "../../components/FaqList.astro";
+import ConceptVisual from "../../components/ConceptVisual.astro";
+import CTA from "../../components/CTA.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { SECTORS } from "../../data/sectors";
+import { PROJECTS } from "../../data/projects";
+import { SITE } from "../../data/site";
+
+export function getStaticPaths() {
+  return SECTORS.map((s) => ({ params: { slug: s.slug }, props: { slug: s.slug } }));
+}
+
+const { slug } = Astro.props;
+const sector = SECTORS.find((s) => s.slug === slug)!;
+const related = PROJECTS.slice(0, 2);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `${sector.title} — Casavera Interiors`,
+  description: sector.short,
+  areaServed: SITE.areas.map((a) => `${a}, Dubai`),
+  provider: { "@type": "LocalBusiness", name: "Casavera Interiors", address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" } },
+};
+---
+
+<Layout title={sector.seoTitle} description={sector.seoDescription} schema={schema}>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Sectors", href: "/sectors" }, { label: sector.title }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">Sector — Dubai</p>
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6">{sector.title} in Dubai</h1>
+      <p class="text-paper/70 max-w-2xl text-lg font-light leading-relaxed">{sector.short}</p>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-14 md:py-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-7">
+        {sector.intro.map((p) => (
+          <p class="text-ink/75 leading-relaxed mb-5 text-lg font-light">{p}</p>
+        ))}
+        <ConceptVisual label={`${sector.title} — illustrative concept visual`} light arch="court" ratio="aspect-[16/10]" />
+        <p class="text-xs tracking-[0.16em] uppercase text-ink/45 mt-3 mb-12">Illustrative concept visual</p>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-6">Where we focus</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
+          {sector.focus.map((f) => (
+            <div class="border border-ink/12 bg-paper-soft p-6">
+              <h3 class="font-display text-lg mb-2">{f.title}</h3>
+              <p class="text-ink/65 text-sm leading-relaxed">{f.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-6">Worth knowing before you start</h2>
+        <ul class="space-y-3 mb-12">
+          {sector.considerations.map((c) => (
+            <li class="flex gap-3 text-ink/75 leading-relaxed"><span class="text-brass-deep" aria-hidden="true">—</span>{c}</li>
+          ))}
+        </ul>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-4">Questions, answered</h2>
+        <FaqList items={sector.faqs} />
+      </div>
+
+      <aside class="md:col-span-5">
+        <div class="border border-ink/12 p-7 md:sticky md:top-28 bg-paper-soft">
+          <h2 class="eyebrow text-brass-deep mb-5">Start here</h2>
+          <p class="text-ink/70 text-sm leading-relaxed mb-6">Share the unit, plot or shell — plus timeline. We verify what is buildable before proposing anything.</p>
+          <a href="/contact" class="block text-center px-6 py-4 bg-ink text-paper text-xs font-bold tracking-[0.16em] hover:bg-walnut transition-colors">BOOK A CONSULTATION</a>
+          <div class="rule my-6"></div>
+          <h3 class="eyebrow eyebrow-muted mb-3">Related services</h3>
+          <ul class="space-y-2 text-[0.95rem]">
+            {sector.relatedServices.map((s) => (
+              <li><a href={s.href} class="underline underline-offset-4 hover:text-brass-deep">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-paper-soft px-5 md:px-10 py-16">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-display mb-8">Related work</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {related.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    eyebrow={sector.title}
+    title="Let's walk the space — or the plan."
+    text="A site visit or drawing review is the fastest route to an honest scope and programme."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "ALL SECTORS", href: "/sectors" }}
+  />
+</Layout>

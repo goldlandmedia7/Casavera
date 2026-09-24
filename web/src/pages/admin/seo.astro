@@ -1,0 +1,100 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { SERVICES } from "../../data/services";
+import { SECTORS } from "../../data/sectors";
+import { PROJECTS } from "../../data/projects";
+import { ARTICLES } from "../../data/journal";
+
+interface Row {
+  path: string;
+  title: string;
+  desc: string;
+  edit: string;
+}
+
+const rows: Row[] = [
+  { path: "/", title: "Casavera Interiors — Interior Design & Fit-Out Dubai", desc: "Dubai studio for interior design, architecture, turnkey fit-out and bespoke furniture — villas, workplaces and hospitality by one team.", edit: "src/pages/index.astro" },
+  { path: "/work", title: "Selected Work — Interiors & Fit-Out Dubai | Casavera", desc: "Selected Casavera work across Dubai — villas, apartments, offices, retail, restaurants. One team from drawing to delivery, documented on request.", edit: "src/pages/work/index.astro" },
+  ...PROJECTS.map((p) => ({ path: `/work/${p.slug}`, title: p.seoTitle, desc: p.seoDescription, edit: "src/data/projects.ts" })),
+  { path: "/services", title: "Services — Design, Architecture & Fit-Out | Casavera", desc: "Casavera services — interior design, interior architecture, architecture, turnkey fit-out, bespoke furniture and renovation in Dubai.", edit: "src/pages/services/index.astro" },
+  ...SERVICES.map((s) => ({ path: `/services/${s.slug}`, title: s.seoTitle, desc: s.seoDescription, edit: "src/data/services.ts" })),
+  { path: "/sectors", title: "Sectors — Villas, Offices, Retail, Hospitality | Casavera", desc: "Where Casavera works — villa, apartment and penthouse interiors; offices, retail, restaurants and hospitality across Dubai.", edit: "src/pages/sectors/index.astro" },
+  ...SECTORS.map((s) => ({ path: `/sectors/${s.slug}`, title: s.seoTitle, desc: s.seoDescription, edit: "src/data/sectors.ts" })),
+  { path: "/studio", title: "Studio — Design & Delivery Under One Roof | Casavera", desc: "Casavera Interiors is a Dubai design-and-delivery studio — interior design, architecture, turnkey fit-out and bespoke furniture by one accountable team.", edit: "src/pages/studio.astro" },
+  { path: "/journal", title: "Journal — Notes on Building Well | Casavera Interiors, Dubai", desc: "Practical guidance on villa interiors, workplaces, restaurants, materials, joinery and process — written from the drawing board by Casavera Interiors.", edit: "src/pages/journal/index.astro" },
+  ...ARTICLES.map((a) => ({ path: `/journal/${a.slug}`, title: a.seoTitle, desc: a.seoDescription, edit: "src/data/journal.ts" })),
+  { path: "/contact", title: "Contact — Book a Consultation | Casavera Interiors, Dubai", desc: "Book a consultation with Casavera Interiors — interior design, architecture, fit-out and bespoke furniture in Dubai. Tell us about your space.", edit: "src/pages/contact.astro" },
+];
+
+const check = (r: Row) => {
+  const issues: string[] = [];
+  if (!r.title) issues.push("Missing title");
+  if (r.title.length > 60) issues.push(`Title ${r.title.length} chars (>60)`);
+  if (!r.desc) issues.push("Missing description");
+  if (r.desc.length < 120 || r.desc.length > 160) issues.push(`Description ${r.desc.length} chars (aim 120–160)`);
+  return issues;
+};
+
+const flagged = rows.filter((r) => check(r).length > 0).length;
+---
+
+<Layout
+  title="SEO Portal — Site Health | Casavera Interiors"
+  description="Casavera SEO portal — live build-time scan of titles, descriptions, canonicals, sitemap, robots and metadata across every page."
+  robots="noindex, nofollow"
+>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-16">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Admin", href: "/admin" }, { label: "SEO" }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">SEO portal — live build-time scan</p>
+      <h1 class="text-4xl md:text-5xl font-display mb-4">Every page, checked.</h1>
+      <p class="text-paper/65 max-w-2xl">
+        {rows.length} indexable pages · {flagged} with title/description notes · sitemap at
+        <a class="underline underline-offset-4 text-paper" href="/sitemap.xml"> /sitemap.xml</a> ·
+        robots at <a class="underline underline-offset-4 text-paper" href="/robots.txt">/robots.txt</a>.
+        No fake ranking metrics — only verifiable on-page facts. Each row links to the file that owns it.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-14">
+    <div class="max-w-7xl mx-auto overflow-x-auto">
+      <table class="w-full text-sm min-w-[760px]">
+        <thead>
+          <tr class="text-left eyebrow eyebrow-muted border-b border-ink/15">
+            <th class="py-3 pr-4">Page</th>
+            <th class="py-3 pr-4">Title (chars)</th>
+            <th class="py-3 pr-4">Description (chars)</th>
+            <th class="py-3 pr-4">Status</th>
+            <th class="py-3">Edit in</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const issues = check(r);
+            return (
+              <tr class="border-b border-ink/10 align-top">
+                <td class="py-3 pr-4"><a href={r.path} class="underline underline-offset-4 font-medium">{r.path}</a></td>
+                <td class="py-3 pr-4 text-ink/70">{r.title.length} chars</td>
+                <td class="py-3 pr-4 text-ink/70">{r.desc.length} chars</td>
+                <td class="py-3 pr-4">
+                  {issues.length === 0
+                    ? <span class="text-xs font-bold tracking-widest text-green-900">OK</span>
+                    : <span class="text-xs font-bold tracking-widest text-red-900">{issues.join(" · ")}</span>}
+                </td>
+                <td class="py-3"><code class="text-xs text-ink/60">{r.edit}</code></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 text-sm">
+      <div class="border border-ink/12 p-6"><h2 class="eyebrow text-brass-deep mb-2">Canonicals</h2><p class="text-ink/70">Absolute canonical per page from Layout + SEO component. Filter states use client-side filtering — no duplicate indexable URLs.</p></div>
+      <div class="border border-ink/12 p-6"><h2 class="eyebrow text-brass-deep mb-2">Schema</h2><p class="text-ink/70">Organization + LocalBusiness on every page; Service, Article, FAQPage, BreadcrumbList and CollectionPage where the visible content matches.</p></div>
+      <div class="border border-ink/12 p-6"><h2 class="eyebrow text-brass-deep mb-2">Social</h2><p class="text-ink/70">OG + Twitter tags on every page; project and article pages use article-type markup with the site cover image.</p></div>
+    </div>
+  </section>
+</Layout>

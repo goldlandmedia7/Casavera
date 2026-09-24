@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Page not found | Casavera Interiors"
+  description="The page you are looking for has moved or no longer exists. Explore Casavera work, services, journal or book a consultation."
+  robots="noindex, follow"
+>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-44 pb-28 min-h-[80vh]">
+    <div class="max-w-3xl mx-auto text-center">
+      <img
+        src="/logo-mark.png"
+        alt=""
+        width="88"
+        height="88"
+        decoding="async"
+        class="w-[88px] h-[88px] rounded-full object-cover ring-1 ring-brass-light/70 mx-auto mb-8"
+      />
+      <p class="eyebrow text-brass-light mb-5">404</p>
+      <h1 class="text-4xl md:text-6xl font-display mb-6">This room doesn't exist.</h1>
+      <p class="text-paper/70 mb-10">The page moved or was never built. The studio, however, is very much here.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/" class="px-8 py-4 bg-paper text-ink text-xs font-bold tracking-[0.16em] hover:bg-brass hover:text-paper transition-colors">BACK HOME</a>
+        <a href="/work" class="px-8 py-4 border border-paper/30 text-xs font-bold tracking-[0.16em] hover:border-paper transition-colors">VIEW THE WORK</a>
+      </div>
+    </div>
+  </section>
+</Layout>

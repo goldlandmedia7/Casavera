@@ -1,0 +1,171 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { SITE } from "../data/site";
+---
+
+<Layout
+  title="Contact — Book a Consultation | Casavera Interiors, Dubai"
+  description="Book a consultation with Casavera Interiors — interior design, architecture, fit-out and bespoke furniture in Dubai. Tell us about your space."
+>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">Contact</p>
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6">Tell us how the space should live.</h1>
+      <p class="text-paper/70 max-w-2xl leading-relaxed">
+        Share what you can below — the rest we uncover together. Submitting opens your email with
+        everything pre-filled (no data is stored on this site); or reach us directly in one tap.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-14 md:py-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <form id="consult-form" class="md:col-span-7 border border-ink/12 bg-paper-soft p-7 md:p-10" novalidate>
+        <h2 class="text-2xl font-display mb-2">Book a consultation</h2>
+        <p class="text-ink/60 text-sm mb-8">Fields marked * are required. Nothing is sent anywhere until you press send in your own email app.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="f-name" class="eyebrow eyebrow-muted block mb-2">Name *</label>
+            <input id="f-name" name="name" required autocomplete="name" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="f-phone" class="eyebrow eyebrow-muted block mb-2">Phone *</label>
+            <input id="f-phone" name="phone" required autocomplete="tel" inputmode="tel" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink" placeholder="+971 ..." />
+          </div>
+          <div>
+            <label for="f-email" class="eyebrow eyebrow-muted block mb-2">Email *</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="f-type" class="eyebrow eyebrow-muted block mb-2">Project type *</label>
+            <select id="f-type" name="type" required class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink">
+              <option value="">Select…</option>
+              <option>Villa — new / alteration</option>
+              <option>Villa — interiors only</option>
+              <option>Apartment / penthouse</option>
+              <option>Office / workplace</option>
+              <option>Retail / boutique</option>
+              <option>Restaurant / café</option>
+              <option>Hospitality</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-location" class="eyebrow eyebrow-muted block mb-2">Location</label>
+            <input id="f-location" name="location" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink" placeholder="e.g. Dubai Hills" />
+          </div>
+          <div>
+            <label for="f-area" class="eyebrow eyebrow-muted block mb-2">Approx. area</label>
+            <input id="f-area" name="area" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink" placeholder="e.g. 450 sqm" />
+          </div>
+          <div>
+            <label for="f-budget" class="eyebrow eyebrow-muted block mb-2">Budget range</label>
+            <select id="f-budget" name="budget" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink">
+              <option value="">Prefer to discuss</option>
+              <option>Under AED 250k</option>
+              <option>AED 250k – 750k</option>
+              <option>AED 750k – 2M</option>
+              <option>AED 2M+</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-timeline" class="eyebrow eyebrow-muted block mb-2">Timeline</label>
+            <select id="f-timeline" name="timeline" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink">
+              <option value="">Flexible</option>
+              <option>As soon as possible</option>
+              <option>1 – 3 months</option>
+              <option>3 – 6 months</option>
+              <option>Planning ahead</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-msg" class="eyebrow eyebrow-muted block mb-2">About the space *</label>
+            <textarea id="f-msg" name="message" required rows="5" class="w-full bg-paper border border-ink/20 px-4 py-3 text-ink" placeholder="How should it live or work? What must change?"></textarea>
+          </div>
+        </div>
+        <p id="form-error" class="hidden text-sm mt-4 text-red-900" role="alert">Please complete name, phone, a valid email, project type and a few words about the space.</p>
+        <div class="flex flex-col sm:flex-row gap-4 mt-8">
+          <button type="submit" class="px-8 py-4 bg-ink text-paper text-xs font-bold tracking-[0.16em] hover:bg-walnut transition-colors">SEND VIA EMAIL</button>
+          <button type="button" id="wa-send" class="px-8 py-4 border border-ink/25 text-xs font-bold tracking-[0.16em] hover:border-ink transition-colors">SEND VIA WHATSAPP</button>
+        </div>
+      </form>
+
+      <aside class="md:col-span-5 space-y-6">
+        <img
+          src="/logo.png"
+          alt="Casavera Interiors — Spaces With Intent"
+          width="768"
+          height="512"
+          decoding="async"
+          class="w-full h-auto border border-ink/12"
+        />
+        <div class="border border-ink/12 p-7">
+          <h2 class="eyebrow text-brass-deep mb-4">Direct</h2>
+          <ul class="space-y-3">
+            <li><a class="underline underline-offset-4" href={SITE.phoneHref}>{SITE.phone}</a></li>
+            <li><a class="underline underline-offset-4" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li class="text-ink/60">{SITE.address}</li>
+          </ul>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener" class="mt-6 block text-center px-6 py-4 bg-pine text-paper text-xs font-bold tracking-[0.16em] hover:bg-walnut transition-colors">WHATSAPP US</a>
+        </div>
+        <div class="border border-ink/12 p-7 bg-paper-soft">
+          <h2 class="eyebrow text-brass-deep mb-4">What happens next</h2>
+          <ol class="space-y-3 text-ink/70 text-[0.95rem] leading-relaxed">
+            <li><strong class="text-ink">1.</strong> We read everything and respond with honest next steps.</li>
+            <li><strong class="text-ink">2.</strong> A conversation — site, shell or plans reviewed.</li>
+            <li><strong class="text-ink">3.</strong> A scoped proposal with programme and deliverables.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline define:vars={{ email: SITE.email, whatsapp: SITE.whatsapp }}>
+  (() => {
+    const form = document.getElementById("consult-form");
+    const err = document.getElementById("form-error");
+    const waBtn = document.getElementById("wa-send");
+    if (!form) return;
+    const read = () => ({
+      name: form.name?.value.trim() || "",
+      phone: form.phone?.value.trim() || "",
+      email: form.email?.value.trim() || "",
+      type: form.type?.value || "",
+      location: form.location?.value.trim() || "",
+      area: form.area?.value.trim() || "",
+      budget: form.budget?.value || "",
+      timeline: form.timeline?.value || "",
+      message: form.message?.value.trim() || "",
+    });
+    const valid = (d) => d.name && d.phone && /.+@.+\..+/.test(d.email) && d.type && d.message;
+    const text = (d) =>
+      `Consultation request — Casavera Interiors%0A%0AName: ${encodeURIComponent(d.name)}%0APhone: ${encodeURIComponent(d.phone)}%0AEmail: ${encodeURIComponent(d.email)}%0AType: ${encodeURIComponent(d.type)}%0ALocation: ${encodeURIComponent(d.location)}%0AArea: ${encodeURIComponent(d.area)}%0ABudget: ${encodeURIComponent(d.budget)}%0ATimeline: ${encodeURIComponent(d.timeline)}%0A%0A${encodeURIComponent(d.message)}`;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = read();
+      if (!valid(d)) {
+        if (err) err.classList.remove("hidden");
+        return;
+      }
+      if (err) err.classList.add("hidden");
+      const subject = encodeURIComponent(`Consultation — ${d.type} — ${d.name}`);
+      const body = [
+        `Name: ${d.name}`, `Phone: ${d.phone}`, `Email: ${d.email}`, `Type: ${d.type}`,
+        `Location: ${d.location}`, `Area: ${d.area}`, `Budget: ${d.budget}`, `Timeline: ${d.timeline}`, ``, d.message,
+      ].map(encodeURIComponent).join("%0A");
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    });
+    if (waBtn) waBtn.addEventListener("click", () => {
+      const d = read();
+      if (!valid(d)) {
+        if (err) err.classList.remove("hidden");
+        return;
+      }
+      if (err) err.classList.add("hidden");
+      window.open(`${whatsapp}?text=${text(d)}`, "_blank", "noopener");
+    });
+  })();
+</script>

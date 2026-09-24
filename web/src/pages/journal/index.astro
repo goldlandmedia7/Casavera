@@ -1,0 +1,83 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CTA from "../../components/CTA.astro";
+import { ARTICLES, JOURNAL_CATEGORIES } from "../../data/journal";
+---
+
+<Layout
+  title="Journal — Notes on Building Well | Casavera Interiors, Dubai"
+  description="Practical guidance on villa interiors, workplaces, restaurants, materials, joinery and process — written from the drawing board by Casavera Interiors."
+>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Journal" }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">Journal</p>
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6">Notes on building well.</h1>
+      <p class="text-paper/70 max-w-2xl leading-relaxed">
+        Genuine expertise on planning, materials and delivery — written to help you decide,
+        not to impress search engines.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap gap-2 mb-12" role="group" aria-label="Filter articles">
+        {JOURNAL_CATEGORIES.map((c, i) => (
+          <button
+            data-filter={c}
+            class:list={[
+              "filter-btn text-xs tracking-[0.12em] uppercase border px-4 py-2 transition-colors",
+              i === 0 ? "bg-ink text-paper border-ink" : "border-ink/20 text-ink/70 hover:border-ink",
+            ]}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+        {ARTICLES.map((a) => (
+          <a href={`/journal/${a.slug}`} data-cat={a.category} class="article-item group border-t border-ink/15 pt-6">
+            <p class="eyebrow text-brass-deep mb-2">{a.category} · {a.reading}</p>
+            <h2 class="font-display text-2xl leading-snug mb-3 group-hover:text-brass-deep transition-colors">{a.title}</h2>
+            <p class="text-ink/65 text-[0.95rem] leading-relaxed mb-3">{a.excerpt}</p>
+            <p class="text-xs text-ink/45 tracking-[0.12em] uppercase">{a.date}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    dark={false}
+    eyebrow="Journal"
+    title="Reading is good. Walking the space is better."
+    text="Bring your plans to a consultation and we will apply these principles to your rooms directly."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "BROWSE THE WORK", href: "/work" }}
+  />
+</Layout>
+
+<script is:inline>
+  (() => {
+    const btns = Array.from(document.querySelectorAll(".filter-btn"));
+    const items = Array.from(document.querySelectorAll(".article-item"));
+    btns.forEach((b) =>
+      b.addEventListener("click", () => {
+        btns.forEach((x) => {
+          x.classList.remove("bg-ink", "text-paper", "border-ink");
+          x.classList.add("border-ink/20", "text-ink/70");
+        });
+        b.classList.add("bg-ink", "text-paper", "border-ink");
+        b.classList.remove("border-ink/20", "text-ink/70");
+        const f = b.getAttribute("data-filter") || "All";
+        items.forEach((it) => {
+          const show = f === "All" || it.getAttribute("data-cat") === f;
+          it.classList.toggle("hidden", !show);
+        });
+      })
+    );
+  })();
+</script>

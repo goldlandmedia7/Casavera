@@ -1,0 +1,133 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ConceptVisual from "../../components/ConceptVisual.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import CTA from "../../components/CTA.astro";
+import { PROJECTS } from "../../data/projects";
+import { ARTICLES } from "../../data/journal";
+
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+}
+
+const { slug } = Astro.props;
+const project = PROJECTS.find((p) => p.slug === slug)!;
+const related = PROJECTS.filter((p) => p.slug !== slug).slice(0, 2);
+const reading = ARTICLES.slice(0, 2);
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.summary,
+    locationCreated: { "@type": "Place", name: `${project.location}, Dubai` },
+    dateCreated: project.year,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://casavera-interiors.ae/" },
+      { "@type": "ListItem", position: 2, name: "Work", item: "https://casavera-interiors.ae/work" },
+      { "@type": "ListItem", position: 3, name: project.title },
+    ],
+  },
+];
+---
+
+<Layout title={project.seoTitle} description={project.seoDescription} ogType="article" schema={schema}>
+  <CinematicVideoHero
+    eyebrow={`${project.location}, Dubai · ${project.year}`}
+    title={`${project.title} — ${project.location}`}
+    description={project.summary}
+    height="min-h-[80vh]"
+    overlay="soft"
+  >
+    <div slot="top">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: project.title }]} />
+      <div class="flex flex-wrap gap-2 mt-10 mb-2">
+        {project.category.map((c) => (
+          <span class="text-[0.7rem] tracking-[0.16em] uppercase border border-[#F5EEDF]/30 px-3 py-1.5 text-[#F5EEDF]/75">{c}</span>
+        ))}
+      </div>
+    </div>
+  </CinematicVideoHero>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-14">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-8">
+        <ConceptVisual label={`${project.title} — illustrative concept visual`} light arch="court" ratio="aspect-[16/10]" />
+        <p class="text-xs tracking-[0.16em] uppercase text-ink/45 mt-3">Illustrative concept visual — project photography shared on request with client consent</p>
+
+        <h2 class="text-2xl md:text-3xl font-display mt-12 mb-4">The brief</h2>
+        <p class="text-ink/75 leading-relaxed mb-10">{project.brief}</p>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-4">Design concept</h2>
+        <ul class="space-y-3 mb-10">
+          {project.concept.map((c) => (
+            <li class="flex gap-3 text-ink/75 leading-relaxed"><span class="text-brass-deep" aria-hidden="true">—</span>{c}</li>
+          ))}
+        </ul>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-4">Materials</h2>
+        <div class="flex flex-wrap gap-2 mb-10">
+          {project.materials.map((m) => (
+            <span class="text-xs tracking-[0.12em] uppercase border border-ink/20 px-4 py-2 text-ink/70">{m}</span>
+          ))}
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-4">Result</h2>
+        <p class="text-ink/75 leading-relaxed">{project.outcome}</p>
+      </div>
+
+      <aside class="md:col-span-4">
+        <div class="border border-ink/12 p-7 md:sticky md:top-28">
+          <h2 class="eyebrow text-brass-deep mb-5">Project notes</h2>
+          <dl class="text-sm space-y-4">
+            <div><dt class="eyebrow eyebrow-muted mb-1">Location</dt><dd>{project.location}, Dubai</dd></div>
+            <div><dt class="eyebrow eyebrow-muted mb-1">Year</dt><dd>{project.year}</dd></div>
+            <div><dt class="eyebrow eyebrow-muted mb-1">Scope</dt><dd>{project.scope}</dd></div>
+            <div><dt class="eyebrow eyebrow-muted mb-1">Status</dt><dd>{project.status}</dd></div>
+          </dl>
+          <div class="rule my-6"></div>
+          <h3 class="eyebrow eyebrow-muted mb-3">Related services</h3>
+          <ul class="space-y-2 text-[0.95rem]">
+            {project.services.map((s) => (
+              <li><a href={s.href} class="underline underline-offset-4 hover:text-brass-deep">{s.label}</a></li>
+            ))}
+          </ul>
+          <a href="/contact" class="mt-7 block text-center px-6 py-4 bg-ink text-paper text-xs font-bold tracking-[0.16em] hover:bg-walnut transition-colors">DISCUSS A SIMILAR PROJECT</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-paper-soft px-5 md:px-10 py-16">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-display mb-8">Related work</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {related.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <h2 class="text-2xl md:text-3xl font-display mt-14 mb-8">Further reading</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {reading.map((a) => (
+          <a href={`/journal/${a.slug}`} class="group border-t border-ink/15 pt-5">
+            <p class="eyebrow text-brass-deep mb-2">{a.category}</p>
+            <h3 class="font-display text-xl group-hover:text-brass-deep transition-colors">{a.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    eyebrow="Consultation"
+    title="Planning something similar?"
+    text="Bring us the site, the shell or just the idea. We will assess honestly and propose a scope worth building."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "BACK TO WORK", href: "/work" }}
+  />
+</Layout>

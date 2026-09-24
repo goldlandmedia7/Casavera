@@ -1,0 +1,168 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FrameSequenceCanvas from "../components/react/FrameSequenceCanvas";
+import ScrollAnimatedContent from "../components/react/ScrollAnimatedContent";
+import ScrollLinkedContent from "../components/react/ScrollLinkedContent";
+import ScrollProgressBar from "../components/react/ScrollProgressBar";
+import TiltCard from "../components/react/TiltCard";
+import Magnetic from "../components/react/Magnetic";
+import ChapterDots from "../components/react/ChapterDots";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Casavera Interiors",
+  url: "https://casavera-interiors.ae",
+  description: "Interior Design · Architecture · Fit-Out · Bespoke Furniture — Dubai, UAE.",
+};
+---
+
+<Layout
+  title="Casavera Interiors — The 3D Experience"
+  description="Immersive 3D architectural walkthrough of Casavera Interiors projects."
+  schema={serviceSchema}
+>
+  <!-- 3D SCROLLYTELLING BACKGROUND -->
+  <FrameSequenceCanvas
+    client:load
+    desktopFrameCount={300}
+    desktopFrameCounts={[300, 300]}
+    mobileFrameCount={300}
+    desktopUrlBases={[
+      "/images/frames_desktop2/desktop2_",
+      "/images/frames_desktop4/clean-editing-for-real-estate-video-ki-n-tr-c-ch-nh-s-a-nh-instagram_"
+    ]}
+    mobileUrlBases={[
+      "/images/frames/hero_",
+      "/images/frames_desktop5/comente-workshop-aerial-view-of-village-residential-compound-home-tour-4k_"
+    ]}
+    mobileFrameCounts={[300, 250]}
+    extension=".jpg"
+    className="fixed inset-0 w-full h-full -z-10"
+  />
+
+  <!-- MINIMAL CONTENT TO LET THE ANIMATION SHINE -->
+  <!-- Interactive layer: progress, chapter dots, tilt, magnetic — copy & layout unchanged -->
+  <ScrollProgressBar client:load />
+  <ChapterDots client:load />
+  <div class="relative z-20 text-paper">
+    
+    <!-- HERO -->
+    <section id="intro" class="h-[200vh] flex flex-col justify-start pt-[30vh] px-5 md:px-16 scroll-mt-24" aria-label="Introduction">
+      <ScrollLinkedContent client:load className="max-w-4xl mx-auto w-full text-center">
+        <h1 class="text-6xl md:text-9xl font-display leading-tight mb-8" aria-label="The Experience.">
+          <!-- Interactive letters: hover to lift, same text -->
+          <span aria-hidden="true">
+            {"The Experience.".split("").map((ch, i) => (
+              <span
+                class="inline-block transition-transform duration-200 hover:-translate-y-2 hover:text-brass-light cursor-default"
+                style={`transition-delay:${i * 12}ms`}
+              >
+                {ch === " " ? "\u00A0" : ch}
+              </span>
+            ))}
+          </span>
+        </h1>
+        <p class="text-xl md:text-2xl font-light opacity-80 leading-relaxed max-w-2xl mx-auto">
+          Scroll down to explore our architectural vision.
+        </p>
+        <!-- Scroll cue: animated + clickable, scrolls to next chapter -->
+        <a
+          href="#craft"
+          class="group mt-10 inline-flex flex-col items-center gap-2 text-xs tracking-[0.25em] uppercase opacity-70 hover:opacity-100 transition-opacity"
+          aria-label="Scroll to Crafted section"
+        >
+          <span>Scroll</span>
+          <span class="flex w-6 h-10 rounded-full border border-paper/30 items-start justify-center p-1.5 group-hover:border-brass-light transition-colors">
+            <span class="w-1 h-2 rounded-full bg-paper group-hover:bg-brass-light animate-bounce"></span>
+          </span>
+        </a>
+      </ScrollLinkedContent>
+    </section>
+
+    <!-- CREATIVE FEATURE 1 -->
+    <section id="craft" class="h-[200vh] flex flex-col justify-center items-start px-5 md:px-32 scroll-mt-24">
+      <ScrollLinkedContent client:load className="max-w-xl text-left">
+        <TiltCard client:load className="bg-ink/40 backdrop-blur-md p-10 rounded-sm border border-paper/10">
+          <h2 class="text-xs tracking-[0.2em] font-medium opacity-50 uppercase mb-4">Uncompromising Quality</h2>
+          <h3 class="text-4xl md:text-6xl font-display mb-6">Crafted for the Discerning.</h3>
+          <p class="text-paper/70 text-lg leading-relaxed">
+            We source the finest materials globally to construct spaces that are not merely built, but meticulously engineered to perfection.
+          </p>
+          <!-- Click-to-expand: same section, more depth on demand -->
+          <details class="group mt-6 border-t border-paper/10 pt-4">
+            <summary class="cursor-pointer list-none flex items-center justify-between text-sm tracking-[0.18em] uppercase opacity-70 hover:opacity-100 hover:text-brass-light transition">
+              <span>What this means in practice</span>
+              <span class="text-lg leading-none transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <ul class="mt-4 space-y-2 text-paper/70 text-base leading-relaxed list-disc list-inside">
+              <li>Travertine, oak, walnut &amp; brass — sampled in real daylight</li>
+              <li>Joinery detailed before site work begins</li>
+              <li><a href="/services/bespoke-furniture" class="underline decoration-brass hover:text-brass-light">Bespoke furniture &amp; joinery →</a></li>
+            </ul>
+          </details>
+        </TiltCard>
+      </ScrollLinkedContent>
+    </section>
+
+    <!-- CREATIVE FEATURE 2 -->
+    <section id="precision" class="h-[200vh] flex flex-col justify-center items-end px-5 md:px-32 text-right scroll-mt-24" aria-label="Details">
+      <ScrollLinkedContent client:load className="max-w-xl mb-32">
+        <TiltCard client:load className="p-10 bg-ink/40 backdrop-blur-md border border-paper/10 rounded-sm text-right">
+          <h2 class="text-xs tracking-[0.2em] font-medium opacity-50 uppercase mb-4">Precision Engineering</h2>
+          <h3 class="text-4xl md:text-6xl font-display mb-6">Designed with Intent.</h3>
+          <p class="text-paper/70 text-lg leading-relaxed">
+            Every threshold, material choice, and light fixture is meticulously planned in 3D before a single tool hits the site. This guarantees that our original vision survives construction.
+          </p>
+          <!-- Click-to-expand: same section, more depth on demand -->
+          <details class="group mt-6 border-t border-paper/10 pt-4 text-left">
+            <summary class="cursor-pointer list-none flex items-center justify-between text-sm tracking-[0.18em] uppercase opacity-70 hover:opacity-100 hover:text-brass-light transition">
+              <span>How we guarantee it</span>
+              <span class="text-lg leading-none transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <ul class="mt-4 space-y-2 text-paper/70 text-base leading-relaxed list-disc list-inside">
+              <li>Full 3D planning of thresholds, light &amp; material junctions</li>
+              <li>One team from drawing to site supervision</li>
+              <li><a href="/services/fit-out" class="underline decoration-brass hover:text-brass-light">Fit-out process →</a></li>
+            </ul>
+          </details>
+        </TiltCard>
+      </ScrollLinkedContent>
+
+      <!-- SMOOTH PARALLAX SCROLLING TEXT -->
+      <ScrollAnimatedContent client:load distance={80} className="pointer-events-none w-full">
+        <h2 class="text-[10vw] font-display uppercase tracking-widest opacity-30 whitespace-nowrap">
+          Interior Architecture · Bespoke Design · Curated Spaces
+        </h2>
+      </ScrollAnimatedContent>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section id="begin" class="h-[150vh] flex flex-col justify-center items-center px-5 md:px-16 text-center scroll-mt-24" aria-label="Outro">
+      <ScrollLinkedContent client:load className="flex flex-col items-center">
+        <h2 class="text-xs tracking-[0.2em] font-medium opacity-50 uppercase mb-8">Ready to Build?</h2>
+        <Magnetic client:load>
+          <a href="/about" class="px-12 py-5 bg-paper text-ink text-sm font-bold tracking-widest hover:bg-brass hover:text-paper transition-colors inline-block mb-6">EXPLORE THE STUDIO</a>
+        </Magnetic>
+        <Magnetic client:load>
+          <a href="/contact" class="px-12 py-5 border border-paper/30 text-paper text-sm font-bold tracking-widest hover:bg-paper hover:text-ink transition-colors inline-block">START A CONVERSATION</a>
+        </Magnetic>
+      </ScrollLinkedContent>
+    </section>
+
+    <!-- WATERMARK BAND — hover to pause -->
+    <div class="group w-full overflow-hidden border-t border-paper/10 py-6 bg-ink-soft/40 backdrop-blur-md flex" title="Casavera Interiors">
+      <div class="whitespace-nowrap animate-[marquee_20s_linear_infinite] group-hover:[animation-play-state:paused] flex items-center gap-10 opacity-40">
+        {[...Array(6)].map((_, i) => (
+          <span class="text-2xl md:text-4xl font-display tracking-[0.3em] uppercase">CASAVERA INTERIORS</span>
+        ))}
+      </div>
+      <div aria-hidden="true" class="whitespace-nowrap animate-[marquee_20s_linear_infinite] group-hover:[animation-play-state:paused] flex items-center gap-10 opacity-40 ml-10">
+        {[...Array(6)].map((_, i) => (
+          <span class="text-2xl md:text-4xl font-display tracking-[0.3em] uppercase">CASAVERA INTERIORS</span>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</Layout>

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  label?: string;
+  light?: boolean;
+  arch?: string;
+  ratio?: string;
+}
+
+const { label = "Interior view", light = false, arch = "arch", ratio = "aspect-[4/5]" } = Astro.props;
+
+const assets = [
+  "/images/assets/01_flower_shop.jpg",
+  "/images/assets/02_mobile_shop.jpg",
+  "/images/assets/03_fashion_apparel_store.jpg",
+  "/images/assets/04_cafe_coffee_shop.jpg",
+  "/images/assets/05_beauty_cosmetics_store.jpg",
+  "/images/assets/06_restaurant.jpg",
+  "/images/assets/07_pharmacy.jpg",
+  "/images/assets/08_home_decor_lifestyle_store.jpg",
+  "/images/assets/09_salon_spa.jpg"
+];
+
+// Provide a stable pseudo-random index based on the label string length and char codes
+const hash = label.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+const imageSrc = assets[hash % assets.length];
+---
+<img src={imageSrc} alt={label} class={`w-full h-auto object-cover ${ratio} shadow-lg`} loading="lazy" decoding="async" />

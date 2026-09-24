@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import CTA from "../../components/CTA.astro";
+import { SERVICES } from "../../data/services";
+---
+
+<Layout
+  title="Services — Design, Architecture & Fit-Out | Casavera"
+  description="Casavera services — interior design, interior architecture, architecture, turnkey fit-out, bespoke furniture and renovation in Dubai."
+>
+  <CinematicVideoHero
+    eyebrow="Services — Dubai"
+    title="Every discipline your space needs. One team to answer for it."
+    description="Commission design, delivery or the complete journey. Each service below is a genuine Casavera capability — drawn, specified and supervised by the same studio."
+    height="min-h-[88vh]"
+  >
+    <div slot="top">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+    </div>
+  </CinematicVideoHero>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto">
+      <SectionHead
+        eyebrow="Capabilities"
+        title="What we do"
+        text="Eight services, honestly scoped. If your project needs something outside this list, we will tell you at consultation."
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {SERVICES.map((s, i) => (
+          <a href={`/services/${s.slug}`} class="group border border-ink/12 bg-paper-soft p-8 md:p-10 hover:border-brass transition-colors">
+            <p class="eyebrow text-brass-deep mb-3">0{i + 1}</p>
+            <h2 class="text-2xl md:text-3xl font-display mb-3 group-hover:text-brass-deep transition-colors">{s.title}</h2>
+            <p class="text-ink/65 leading-relaxed mb-5">{s.short}</p>
+            <span class="text-xs font-bold tracking-[0.18em]">EXPLORE →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    eyebrow="Not sure which service fits?"
+    title="Describe the space. We'll scope it honestly."
+    text="Many projects need a blend — design plus delivery, architecture plus landscape. One conversation is enough to map it."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "SEE SECTORS", href: "/sectors/villas" }}
+  />
+</Layout>

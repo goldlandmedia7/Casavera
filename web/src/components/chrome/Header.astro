@@ -1,0 +1,128 @@
+---
+import { SITE, NAV } from "../../data/site";
+import ThemeToggle from "../react/ThemeToggle";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+---
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-brass z-[70] w-0" aria-hidden="true"></div>
+
+<header class="fixed top-0 w-full z-50 transition-all duration-300 text-paper">
+  <div id="site-bar" class="glass-warm border-x-0 border-t-0">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 py-4 md:py-5 flex items-center justify-between gap-6">
+      <a href="/" class="flex items-center gap-3" aria-label="Casavera Interiors — home">
+        <img
+          src="/logo.png"
+          alt="Casavera"
+          class="h-10 w-auto object-contain theme-logo"
+        />
+        <span class="font-display tracking-[0.28em] text-base md:text-lg font-medium">CASAVERA</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[0.78rem] font-semibold tracking-[0.14em]" aria-label="Primary">
+        {NAV.primary.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={[
+              "transition-colors hover:text-brass-light",
+              isActive(item.href) ? "text-brass-light" : "text-paper/85",
+            ]}
+          >
+            {item.label.toUpperCase()}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-5">
+        <ThemeToggle client:load />
+        <a
+          href="/contact"
+          class="hidden md:inline-block text-[0.75rem] font-bold tracking-[0.16em] border border-paper/30 px-5 py-2.5 hover:bg-paper hover:text-ink transition-colors"
+        >
+          START A PROJECT
+        </a>
+        <button
+          id="menu-btn"
+          class="lg:hidden inline-flex items-center gap-2 text-[0.75rem] font-bold tracking-[0.16em] border border-paper/30 px-4 py-2.5"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span aria-hidden="true">☰</span> MENU
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-paper/10" role="dialog" aria-label="Site menu">
+      <nav class="px-5 py-6 flex flex-col gap-1 text-paper" aria-label="Mobile">
+        {NAV.primary.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "py-3 border-b border-paper/10 font-display text-2xl",
+              isActive(item.href) ? "text-brass-light" : "text-paper",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+        <p class="eyebrow eyebrow-muted mt-6 mb-2">Services</p>
+        {NAV.servicesMenu.map((s) => (
+          <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-paper">{s.label}</a>
+        ))}
+        <p class="eyebrow eyebrow-muted mt-6 mb-2">Sectors</p>
+        {NAV.sectorsMenu.map((s) => (
+          <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-paper">{s.label}</a>
+        ))}
+        <a href="/contact" class="mt-6 text-center text-sm font-bold tracking-[0.16em] bg-paper text-ink px-6 py-4">
+          START A PROJECT
+        </a>
+        <a href={SITE.whatsapp} class="mt-3 text-center text-sm font-bold tracking-[0.16em] border border-paper/30 px-6 py-4">
+          WHATSAPP US
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    const bar = document.getElementById("site-bar");
+    const prog = document.getElementById("scroll-progress");
+    if (btn && menu) {
+      btn.addEventListener("click", () => {
+        const open = menu.classList.toggle("hidden");
+        btn.setAttribute("aria-expanded", String(!open));
+      });
+      menu.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          menu.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+        })
+      );
+    }
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      if (bar) bar.style.background = y > 24 ? "rgba(28,26,23,0.72)" : "";
+      if (prog) {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = h > 0 ? Math.min(100, (y / h) * 100) + "%" : "0";
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  })();
+</script>
+
+<style>
+  /* The "light" data-theme uses dark ink/paper colors so it is visually dark. We invert the black logo to make it visible. */
+  :global(html[data-theme="light"]) .theme-logo {
+    filter: invert(1) brightness(2);
+  }
+</style>

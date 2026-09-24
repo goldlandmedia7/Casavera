@@ -1,0 +1,88 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ConceptVisual from "../components/ConceptVisual.astro";
+import CTA from "../components/CTA.astro";
+import { SITE, PROCESS, WHY } from "../data/site";
+---
+
+<Layout
+  title="Studio — Design & Delivery Under One Roof | Casavera"
+  description="Casavera Interiors is a Dubai design-and-delivery studio — interior design, architecture, turnkey fit-out and bespoke furniture by one accountable team."
+>
+  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
+    <div class="max-w-7xl mx-auto">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Studio" }]} />
+      <p class="eyebrow text-brass-light mt-10 mb-4">Studio — Dubai, UAE</p>
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6">A studio built to stay accountable.</h1>
+      <p class="text-paper/70 max-w-2xl leading-relaxed">
+        We draw the space, resolve its architecture, specify honest materials — then build it.
+        One team, one programme, one name on the result.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6">
+        <SectionHead eyebrow="Philosophy" title="Spaces with intent." text="Every line on the drawing should answer to how the space will be lived in — light, movement, storage, acoustics, servicing. Decoration is the last layer, never the first." />
+        <div class="space-y-6">
+          {WHY.map((w) => (
+            <div class="border-t border-ink/12 pt-5">
+              <h2 class="font-display text-xl mb-1">{w.title}</h2>
+              <p class="text-ink/65 leading-relaxed">{w.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="md:col-span-6">
+        <img src="/images/assets/06_restaurant.jpg" alt="Modern luxury interior architecture" class="w-full h-auto object-cover aspect-[4/5] shadow-lg" />
+        <p class="text-xs tracking-[0.16em] uppercase text-ink/45 mt-3">Studio portrait and team photography — published with consent; placeholders in Admin until released</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pine text-paper px-5 md:px-10 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto">
+      <SectionHead dark eyebrow="Process" title="How we work, every time" text="The same five stages protect every commission — residence, workplace or dining room." />
+      <ol class="grid grid-cols-1 md:grid-cols-5 gap-8">
+        {PROCESS.map((p) => (
+          <li class="border-t border-paper/20 pt-6">
+            <p class="font-display text-4xl text-brass-light mb-3">{p.n}</p>
+            <h3 class="font-display text-xl mb-2">{p.title}</h3>
+            <p class="text-paper/65 text-sm leading-relaxed">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-16 md:py-24">
+    <div class="max-w-7xl mx-auto">
+      <SectionHead eyebrow="Honesty" title="What we will and won't claim" text="Trust is a specification too. Here is ours, in plain language." />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="border border-ink/12 p-8">
+          <h3 class="eyebrow text-brass-deep mb-3">We claim</h3>
+          <p class="text-ink/70 leading-relaxed">Design and delivery under one roof across {SITE.city} — with coordinated drawings, supervised sites and documented handovers.</p>
+        </div>
+        <div class="border border-ink/12 p-8">
+          <h3 class="eyebrow text-brass-deep mb-3">We don't claim</h3>
+          <p class="text-ink/70 leading-relaxed">Awards, headcounts, project values or client names we cannot verify. Proof is shared with consent — never invented.</p>
+        </div>
+        <div class="border border-ink/12 p-8">
+          <h3 class="eyebrow text-brass-deep mb-3">We promise</h3>
+          <p class="text-ink/70 leading-relaxed">An honest scope at consultation — including telling you when we are not the right team, and why.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    eyebrow="Studio"
+    title="Come and talk about the space."
+    text="Bring plans, photographs or just the idea. The first conversation is unhurried and honest."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "SEE THE WORK", href: "/work" }}
+  />
+</Layout>

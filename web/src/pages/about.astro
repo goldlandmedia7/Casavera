@@ -1,0 +1,342 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CinematicVideoHero from "../components/CinematicVideoHero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CTA from "../components/CTA.astro";
+import FaqList from "../components/FaqList.astro";
+import { SITE, PROCESS, WHY, TESTIMONIALS } from "../data/site";
+import { SERVICES } from "../data/services";
+import { SECTORS } from "../data/sectors";
+import { PROJECTS } from "../data/projects";
+import { ARTICLES } from "../data/journal";
+
+const signature = PROJECTS[0];
+const featured = [PROJECTS[1], PROJECTS[2], PROJECTS[3]];
+const latest = ARTICLES.slice(0, 3);
+
+const homeFaqs = [
+  { q: "What does Casavera Interiors do?", a: "We are a Dubai studio covering interior design, interior architecture, architecture, turnkey fit-out and bespoke furniture — one accountable team from consultation to handover." },
+  { q: "Do you design and build, or only design?", a: "Both. You can commission design only, or keep design and delivery with one team so the intent survives construction. Fit-out, joinery, MEP coordination, snagging and styling are delivered in-house." },
+  { q: "Which project types do you take on?", a: "Villas, apartments and penthouses; offices, retail, restaurants and hospitality. If a project falls outside what we do well, we say so at consultation rather than after." },
+  { q: "Do you handle approvals in Dubai?", a: "Yes — developer, community and authority submissions are prepared and coordinated as part of the scope before site work begins." },
+  { q: "Where in Dubai do you work?", a: `We serve clients across Dubai including ${SITE.areas.slice(0, 6).join(", ")} and beyond. Full project documentation is always available on request.` },
+  { q: "How do we start?", a: "Book a consultation. We listen first — how you live or work, constraints of budget, timeline and approvals — then propose an honest scope. No pressure, no generic packages." },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: SITE.url,
+  description: "Interior Design · Architecture · Fit-Out · Bespoke Furniture — Dubai, UAE.",
+};
+---
+
+<Layout
+  title="Casavera Interiors — Interior Design & Fit-Out Dubai"
+  description="Dubai studio for interior design, architecture, turnkey fit-out and bespoke furniture — villas, workplaces and hospitality by one team."
+  schema={serviceSchema}
+>
+  <!-- 3D scrollytelling (Desktopmode) removed for now — see restore note at top of file. -->
+
+  <!-- HERO — reusable combined cinematic video background (clips A+B loop) -->
+  <CinematicVideoHero
+    eyebrow="Interior Design · Architecture · Fit-Out · Furniture — Dubai"
+    title="Spaces With Intent."
+    description="Interior architecture, design and turnkey execution for considered spaces across Dubai."
+  >
+    <div slot="actions" class="flex flex-col sm:flex-row gap-4 mt-12">
+      <a href="/contact" class="px-8 py-4 text-sm font-bold tracking-widest transition-colors inline-block text-center bg-[#F5EEDF] text-[#1C1A17] hover:bg-[#C9A26C] hover:text-[#F5EEDF]">START A PROJECT</a>
+      <a href="/work" class="px-8 py-4 text-sm font-bold tracking-widest transition-colors inline-block text-center border border-[#F5EEDF]/40 text-[#F5EEDF] hover:bg-[#F5EEDF] hover:text-[#1C1A17]">VIEW OUR WORK</a>
+    </div>
+  </CinematicVideoHero>
+
+  <!-- 02 · BRAND POSITIONING -->
+  <section class="min-h-[70vh] py-28 px-5 md:px-10 bg-ink text-paper flex items-center relative z-20" aria-label="Positioning">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="eyebrow eyebrow-muted mb-10">Interior Architecture · Design · Fit-Out</h2>
+      <p class="text-4xl md:text-6xl font-display leading-[1.08] mb-8">
+        A space is never only what you see.
+      </p>
+      <p class="text-xl md:text-2xl font-light opacity-80 leading-relaxed max-w-2xl">
+        It is proportion.<br />
+        Material.<br />
+        Light.<br />
+        Movement.<br />
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 · STUDIO INTRODUCTION -->
+  <section class="py-28 px-5 md:px-10 bg-ink text-paper relative z-20" aria-label="Studio introduction">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <p class="eyebrow text-brass-light mb-4">The Studio</p>
+        <h2 class="text-3xl md:text-4xl font-display leading-tight">One team, from first sketch to final styling.</h2>
+      </div>
+      <div class="md:col-span-8 md:columns-2 gap-10 text-paper/75 leading-relaxed space-y-5">
+        <p>
+          Casavera Interiors is a Dubai design-and-delivery studio. We draw the space, resolve its
+          architecture, specify honest materials, then build it — joinery, finishes, MEP coordination,
+          lighting and furniture — under one programme and one point of accountability.
+        </p>
+        <p>
+          That continuity is the whole idea. No gap between the drawing and the site, no intent lost
+          between trades. The people who design your threshold detail supervise it being built.
+        </p>
+        <p>
+          <a href="/studio" class="underline underline-offset-8 text-paper hover:text-brass-light">More about the studio →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solid editorial ground begins -->
+  <div class="relative z-20 bg-paper text-ink">
+
+    <!-- 04 · SIGNATURE PROJECT -->
+    <section class="px-5 md:px-10 py-24 md:py-32" aria-label="Signature project">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          eyebrow="Signature Project"
+          title="A villa gathered around light"
+          text="Interior architecture, joinery and turnkey delivery composed as one — the clearest expression of how Casavera works."
+          link={{ label: "View all work", href: "/work" }}
+        />
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-7">
+            <img src="/images/assets/08_home_decor_lifestyle_store.jpg" alt="Signature modern architecture project exterior" class="w-full h-auto object-cover aspect-[4/3] shadow-lg" />
+          </div>
+          <div class="md:col-span-5">
+            <p class="eyebrow text-brass-deep mb-3">{signature.location} · {signature.year}</p>
+            <h3 class="text-3xl md:text-4xl font-display mb-4">{signature.title}</h3>
+            <p class="text-ink/70 leading-relaxed mb-6">{signature.summary}</p>
+            <dl class="text-sm space-y-2 mb-8">
+              <div class="flex gap-3"><dt class="w-20 flex-none eyebrow opacity-50">Scope</dt><dd class="text-ink/80">{signature.scope}</dd></div>
+              <div class="flex gap-3"><dt class="w-20 flex-none eyebrow opacity-50">Status</dt><dd class="text-ink/80">{signature.status}</dd></div>
+            </dl>
+            <a href={`/work/${signature.slug}`} class="inline-block px-7 py-4 bg-ink text-paper text-xs font-bold tracking-[0.16em] hover:bg-walnut transition-colors">READ THE PROJECT STORY</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule max-w-7xl mx-auto border-paper/20"></div>
+
+    <!-- 05 · FEATURED PROJECTS -->
+    <section class="px-5 md:px-10 py-24 md:py-32" aria-label="Featured projects">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          eyebrow="Selected Work"
+          title="Spaces we've shaped"
+          text="Offices, boutiques, restaurants and residences across Dubai — each carried by the same in-house team, from drawing to delivery."
+          link={{ label: "Open the archive", href: "/work" }}
+        />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {featured.map((p) => <ProjectCard project={p} light={false} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- 06–09 · DISCIPLINES -->
+    <section class="bg-ink text-paper px-5 md:px-10 py-24 md:py-32" aria-label="Disciplines">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          dark
+          eyebrow="What we do"
+          title="Four disciplines, one accountability"
+          text="Design, architecture, delivery and craft — commissioned together or separately, always coordinated."
+        />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-paper/10 border border-paper/10">
+          {SERVICES.slice(0, 4).map((s) => (
+            <a href={`/services/${s.slug}`} class="group bg-ink p-8 md:p-12 hover:bg-ink-soft transition-colors">
+              <p class="eyebrow text-brass-light mb-4">0{SERVICES.slice(0, 4).indexOf(s) + 1}</p>
+              <h3 class="text-2xl md:text-3xl font-display mb-3 group-hover:text-brass-light transition-colors">{s.title}</h3>
+              <p class="text-paper/65 leading-relaxed mb-6">{s.short}</p>
+              <span class="text-xs font-bold tracking-[0.18em] text-paper/70 group-hover:text-paper">EXPLORE →</span>
+            </a>
+          ))}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-paper/10 border border-t-0 border-paper/10">
+          {SERVICES.slice(4, 6).map((s) => (
+            <a href={`/services/${s.slug}`} class="group bg-ink p-8 md:p-12 hover:bg-ink-soft transition-colors">
+              <h3 class="text-2xl md:text-3xl font-display mb-3 group-hover:text-brass-light transition-colors">{s.title}</h3>
+              <p class="text-paper/65 leading-relaxed mb-6">{s.short}</p>
+              <span class="text-xs font-bold tracking-[0.18em] text-paper/70 group-hover:text-paper">EXPLORE →</span>
+            </a>
+          ))}
+          <a href="/services" class="group bg-walnut p-8 md:p-12 hover:bg-pine transition-colors">
+            <h3 class="text-2xl md:text-3xl font-display mb-3">All services</h3>
+            <p class="text-paper/65 leading-relaxed mb-6">Lighting, landscape, renovation and the full scope — with honest guidance on what your project actually needs.</p>
+            <span class="text-xs font-bold tracking-[0.18em]">OPEN SERVICES →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · MATERIALS / CRAFT -->
+    <section class="bg-paper-soft px-5 md:px-10 py-24 md:py-32" aria-label="Materials and craft">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-6">
+          <p class="eyebrow text-brass-deep mb-4">Materials · Craft</p>
+          <h2 class="text-3xl md:text-5xl font-display leading-[1.08] mb-6">Specified for Gulf light and daily life.</h2>
+          <p class="text-ink/70 leading-relaxed mb-6 max-w-xl">
+            Travertine, oak, walnut, brushed brass, lime plaster — sampled full-size, in the room's
+            orientation, at three times of day. Joinery drawn in shop detail before production, installed
+            against the drawing, lit after final adjustment.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-8">
+            {["Travertine", "Natural oak", "Walnut", "Brushed brass", "Lime plaster", "Linen & wool"].map((m) => (
+              <span class="text-xs tracking-[0.12em] uppercase border border-ink/20 px-4 py-2 text-ink/70">{m}</span>
+            ))}
+          </div>
+          <a href="/journal/bespoke-joinery-interior-architecture" class="text-xs font-bold tracking-[0.18em] underline underline-offset-8 hover:text-brass-deep">WHY JOINERY DECIDES QUALITY →</a>
+        </div>
+        <div class="md:col-span-6">
+          <img src="/images/assets/09_salon_spa.jpg" alt="Bespoke furniture lounge chair in moody light" class="w-full h-auto object-cover aspect-[3/4] shadow-lg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 11–13 · RESIDENTIAL / COMMERCIAL / HOSPITALITY -->
+    <section class="px-5 md:px-10 py-24 md:py-32" aria-label="Sectors">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          eyebrow="Where we work"
+          title="Residential, commercial, hospitality"
+          text="Each sector has its own rules — tower approvals, mall programmes, kitchen extraction, guestroom prototypes. We design inside them, not around them."
+        />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {SECTORS.map((s) => (
+            <a href={`/sectors/${s.slug}`} class="group border-t border-ink/15 pt-6 hover:border-brass transition-colors">
+              <h3 class="text-2xl font-display mb-2 group-hover:text-brass-deep transition-colors">{s.title}</h3>
+              <p class="text-ink/65 leading-relaxed text-[0.95rem]">{s.short}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · PROCESS -->
+    <section class="bg-pine text-paper px-5 md:px-10 py-24 md:py-32" aria-label="Process">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          dark
+          eyebrow="How projects move"
+          title="Concept to handover, without drama"
+          text="Five stages. Each one protects something — relevance, money, legality, intent, the future."
+          link={{ label: "Read the process guide", href: "/journal/concept-to-handover-process" }}
+        />
+        <ol class="grid grid-cols-1 md:grid-cols-5 gap-8">
+          {PROCESS.map((p) => (
+            <li class="border-t border-paper/20 pt-6">
+              <p class="font-display text-4xl text-brass-light mb-3">{p.n}</p>
+              <h3 class="font-display text-xl mb-2">{p.title}</h3>
+              <p class="text-paper/65 text-sm leading-relaxed">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 15–17 · TURNKEY / PHILOSOPHY / WHY -->
+    <section class="px-5 md:px-10 py-24 md:py-32" aria-label="Why Casavera">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          eyebrow="Why Casavera"
+          title="Drawn before it is built. Supervised as it is built."
+          text="Our philosophy in one line: move every expensive decision onto paper, where revision costs little — then protect it on site."
+        />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {WHY.map((w) => (
+            <div class="bg-paper-soft border border-ink/10 p-8 md:p-10">
+              <h3 class="font-display text-2xl mb-3">{w.title}</h3>
+              <p class="text-ink/70 leading-relaxed">{w.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 · CREDIBILITY (honest, no fabricated claims) -->
+    <section class="px-5 md:px-10 pb-24 md:pb-32" aria-label="Credibility">
+      <div class="max-w-7xl mx-auto border border-ink/12 p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="eyebrow text-brass-deep mb-3">Accountability</h3>
+          <p class="text-ink/70 leading-relaxed">Design and delivery under one roof. Documented variations, weekly clarity, snagged handover.</p>
+        </div>
+        <div>
+          <h3 class="eyebrow text-brass-deep mb-3">Service area</h3>
+          <p class="text-ink/70 leading-relaxed">Dubai, UAE — including {SITE.areas.slice(0, 5).join(", ")} and surrounding districts.</p>
+        </div>
+        <div>
+          <h3 class="eyebrow text-brass-deep mb-3">Proof, not promises</h3>
+          <p class="text-ink/70 leading-relaxed">Full project documentation available on request. Client references shared with consent — never fabricated.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 · TESTIMONIALS -->
+    <section class="bg-paper-soft px-5 md:px-10 py-24 md:py-32" aria-label="Testimonials">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          eyebrow="Client words"
+          title="Calm process, faithful delivery"
+        />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {TESTIMONIALS.map((t) => (
+            <figure class="border border-ink/10 bg-paper p-8 md:p-10">
+              <blockquote class="font-display text-2xl leading-snug mb-6">“{t.quote}”</blockquote>
+              <figcaption class="text-sm text-ink/60">{t.name} — {t.detail}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 · JOURNAL -->
+    <section class="px-5 md:px-10 py-24 md:py-32" aria-label="Journal">
+      <div class="max-w-7xl mx-auto">
+        <SectionHead
+          eyebrow="Journal"
+          title="Notes on building well"
+          text="Practical guidance on villas, workplaces, materials and process — written from the drawing board, not the marketing desk."
+          link={{ label: "Open the journal", href: "/journal" }}
+        />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {latest.map((a) => (
+            <a href={`/journal/${a.slug}`} class="group border-t border-ink/15 pt-6">
+              <p class="eyebrow text-brass-deep mb-2">{a.category} · {a.reading}</p>
+              <h3 class="font-display text-2xl leading-snug mb-3 group-hover:text-brass-deep transition-colors">{a.title}</h3>
+              <p class="text-ink/65 text-[0.95rem] leading-relaxed">{a.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 21 · FAQ -->
+    <section class="bg-paper-soft px-5 md:px-10 py-24 md:py-32" aria-label="Frequently asked questions">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-4">
+          <p class="eyebrow text-brass-deep mb-4">Questions</p>
+          <h2 class="text-3xl md:text-4xl font-display leading-tight mb-6">Asked at almost every first meeting.</h2>
+          <p class="text-ink/65 leading-relaxed">Something else on your mind? <a href="/contact" class="underline underline-offset-4">Ask us directly →</a></p>
+        </div>
+        <div class="md:col-span-8">
+          <FaqList items={homeFaqs} />
+        </div>
+      </div>
+    </section>
+
+    <!-- 22 · CONSULTATION CTA -->
+    <CTA
+      eyebrow="Consultation"
+      title="Tell us how the space should live."
+      text="A first conversation costs nothing and commits you to nothing. We listen, assess honestly — including whether we are the right team — and propose a scope you can trust."
+      primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+      secondary={{ label: "BROWSE THE WORK", href: "/work" }}
+    />
+  </div>
+</Layout>

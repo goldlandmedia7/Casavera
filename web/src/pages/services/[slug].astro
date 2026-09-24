@@ -1,0 +1,123 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqList from "../../components/FaqList.astro";
+import ConceptVisual from "../../components/ConceptVisual.astro";
+import CTA from "../../components/CTA.astro";
+import { SERVICES } from "../../data/services";
+import { PROJECTS } from "../../data/projects";
+import { ARTICLES } from "../../data/journal";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { slug: s.slug } }));
+}
+
+const { slug } = Astro.props;
+const service = SERVICES.find((s) => s.slug === slug)!;
+const relatedProjects = PROJECTS.slice(0, 2);
+const relatedArticles = ARTICLES.slice(0, 2);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `${service.title} — Casavera Interiors`,
+  description: service.short,
+  provider: { "@type": "LocalBusiness", name: "Casavera Interiors", address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" } },
+  areaServed: "Dubai, United Arab Emirates",
+  url: `https://casavera-interiors.ae/services/${service.slug}`,
+};
+---
+
+<Layout title={service.seoTitle} description={service.seoDescription} schema={schema}>
+  <CinematicVideoHero
+    eyebrow="Service"
+    title={`${service.title} in Dubai`}
+    description={service.short}
+    height="min-h-[80vh]"
+    overlay="soft"
+  >
+    <div slot="top">
+      <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title }]} />
+    </div>
+  </CinematicVideoHero>
+
+  <section class="bg-paper text-ink px-5 md:px-10 py-14 md:py-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-7">
+        {service.intro.map((p) => (
+          <p class="text-ink/75 leading-relaxed mb-5 text-lg font-light">{p}</p>
+        ))}
+        <ConceptVisual label={`${service.title} — illustrative concept visual`} light arch="arch" ratio="aspect-[16/10]" />
+        <p class="text-xs tracking-[0.16em] uppercase text-ink/45 mt-3 mb-12">Illustrative concept visual</p>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-6">What we do</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">
+          {service.capabilities.map((c) => (
+            <div class="border border-ink/12 bg-paper-soft p-6">
+              <h3 class="font-display text-lg mb-2">{c.title}</h3>
+              <p class="text-ink/65 text-sm leading-relaxed">{c.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-6">How we approach it</h2>
+        <ul class="space-y-3 mb-12">
+          {service.approach.map((a) => (
+            <li class="flex gap-3 text-ink/75 leading-relaxed"><span class="text-brass-deep" aria-hidden="true">—</span>{a}</li>
+          ))}
+        </ul>
+
+        <h2 class="text-2xl md:text-3xl font-display mb-4">Questions, answered</h2>
+        <FaqList items={service.faqs} />
+      </div>
+
+      <aside class="md:col-span-5">
+        <div class="border border-ink/12 p-7 md:sticky md:top-28 bg-paper-soft">
+          <h2 class="eyebrow text-brass-deep mb-5">Start here</h2>
+          <p class="text-ink/70 text-sm leading-relaxed mb-6">Tell us about the space — size, location, timeline. We respond with honest next steps, never a generic package.</p>
+          <a href="/contact" class="block text-center px-6 py-4 bg-ink text-paper text-xs font-bold tracking-[0.16em] hover:bg-walnut transition-colors">BOOK A CONSULTATION</a>
+          <div class="rule my-6"></div>
+          <h3 class="eyebrow eyebrow-muted mb-3">Related sectors</h3>
+          <ul class="space-y-2 text-[0.95rem] mb-6">
+            {service.relatedSectors.map((s) => (
+              <li><a href={s.href} class="underline underline-offset-4 hover:text-brass-deep">{s.label}</a></li>
+            ))}
+          </ul>
+          <h3 class="eyebrow eyebrow-muted mb-3">Related services</h3>
+          <ul class="space-y-2 text-[0.95rem]">
+            {service.relatedServices.map((s) => (
+              <li><a href={s.href} class="underline underline-offset-4 hover:text-brass-deep">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-paper-soft px-5 md:px-10 py-16">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-2xl md:text-3xl font-display mb-8">Related work & reading</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        {relatedProjects.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {relatedArticles.map((a) => (
+          <a href={`/journal/${a.slug}`} class="group border-t border-ink/15 pt-5">
+            <p class="eyebrow text-brass-deep mb-2">{a.category}</p>
+            <h3 class="font-display text-xl group-hover:text-brass-deep transition-colors">{a.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    eyebrow={service.title}
+    title="Let's scope it properly."
+    text="One conversation — the space, the constraints, the honest path from here to handover."
+    primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+    secondary={{ label: "ALL SERVICES", href: "/services" }}
+  />
+</Layout>

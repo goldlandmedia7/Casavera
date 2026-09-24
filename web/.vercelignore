@@ -1,0 +1,6 @@
+# Don't upload build output or caches — Vercel builds remotely
+dist
+.astro
+node_modules
+# Older unused 3D sequence (kept locally only; live site uses frames_desktop2 + frames)
+public/images/frames_desktop

@@ -1,0 +1,34 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  dark?: boolean;
+}
+
+const { eyebrow = "Consultation", title, text, primary, secondary, dark = true } = Astro.props;
+---
+
+<section class:list={["px-5 md:px-10 py-24 md:py-32", dark ? "bg-walnut text-paper" : "bg-paper-soft text-ink"]}>
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
+    <div class="md:col-span-8">
+      <p class="eyebrow text-brass-light mb-5">{eyebrow}</p>
+      <h2 class="text-3xl md:text-5xl font-display leading-tight mb-6">{title}</h2>
+      {text && <p class:list={["max-w-2xl text-lg font-light leading-relaxed", dark ? "text-paper/75" : "text-ink/70"]}>{text}</p>}
+    </div>
+    <div class="md:col-span-4 flex flex-col gap-4">
+      {primary && (
+        <a href={primary.href} class="px-7 py-4 bg-paper text-ink text-xs font-bold tracking-[0.16em] hover:bg-brass hover:text-paper transition-colors text-center">
+          {primary.label}
+        </a>
+      )}
+      {secondary && (
+        <a href={secondary.href} class:list={["px-7 py-4 text-xs font-bold tracking-[0.16em] transition-colors text-center border", dark ? "border-paper/30 hover:border-paper" : "border-ink/25 hover:border-ink"]}>
+          {secondary.label}
+        </a>
+      )}
+    </div>
+  </div>
+</section>
