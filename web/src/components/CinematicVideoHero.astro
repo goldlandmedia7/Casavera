@@ -40,14 +40,14 @@ const VIDEO_B = "/videos/cinematic-arch-b.mp4";
 // both modes so the hero looks clearly visible everywhere.
 const overlayClass =
   overlay === "soft"
-    ? "bg-gradient-to-b from-[#141110]/60 via-[#141110]/22 to-[#141110]"
-    : "bg-gradient-to-b from-[#141110]/78 via-[#141110]/34 to-[#141110]";
+    ? "bg-gradient-to-b from-[#031E17]/65 via-[#031E17]/25 to-[#031E17]"
+    : "bg-gradient-to-b from-[#031E17]/82 via-[#031E17]/40 to-[#031E17]";
 
 const alignWrap =
   align === "center" ? "items-center text-center mx-auto" : "items-start text-left";
 ---
 
-<section class={`cinematic-hero relative overflow-hidden ${height} flex flex-col justify-end`} style="background:#141110;color:#F5EEDF;color-scheme:dark" aria-label={title}>
+<section class={`cinematic-hero relative overflow-hidden ${height} flex flex-col justify-end`} style="background:#031E17;color:#FAF9F4;color-scheme:dark" aria-label={title}>
   <!-- Combined cinematic background: two clips crossfading A → B → loop -->
   <div class="absolute inset-0" data-cinematic-hero aria-hidden="true">
     <video
@@ -72,8 +72,8 @@ const alignWrap =
     <!-- Readability overlay (fixed dark stops — identical in light & dark mode) -->
     <div class={`absolute inset-0 ${overlayClass}`}></div>
     <!-- Side shade for text legibility + bottom blend into next section -->
-    <div class="absolute inset-0 bg-gradient-to-r from-[#141110]/45 via-transparent to-transparent"></div>
-    <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#141110] to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#031E17]/50 via-transparent to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#031E17] to-transparent"></div>
   </div>
 
   <!-- Foreground content (stays above video) -->
@@ -81,10 +81,10 @@ const alignWrap =
     <div class={`max-w-7xl mx-auto flex flex-col ${alignWrap}`}>
       <!-- Breadcrumbs / kicker slot -->
       <slot name="top" />
-      {eyebrow && <p class="eyebrow mt-10 mb-4" style="color:#D3AC74">{eyebrow}</p>}
-      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6" style="color:#F5EEDF;text-shadow:0 2px 28px rgba(0,0,0,0.55)">{title}</h1>
+      {eyebrow && <p class="eyebrow mt-10 mb-4" style="color:#D4AF37">{eyebrow}</p>}
+      <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6" style="color:#FAF9F4;text-shadow:0 2px 28px rgba(0,0,0,0.6)">{title}</h1>
       {description && (
-        <p class="max-w-2xl text-lg font-light leading-relaxed" style="color:rgba(245,238,223,0.82);text-shadow:0 1px 16px rgba(0,0,0,0.5)">{description}</p>
+        <p class="max-w-2xl text-lg font-light leading-relaxed" style="color:rgba(250,249,244,0.85);text-shadow:0 1px 16px rgba(0,0,0,0.5)">{description}</p>
       )}
       <slot name="actions" />
       <slot />

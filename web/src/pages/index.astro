@@ -4,9 +4,12 @@ import FrameSequenceCanvas from "../components/react/FrameSequenceCanvas";
 import ScrollAnimatedContent from "../components/react/ScrollAnimatedContent";
 import ScrollLinkedContent from "../components/react/ScrollLinkedContent";
 import ScrollProgressBar from "../components/react/ScrollProgressBar";
-import TiltCard from "../components/react/TiltCard";
+import SpotlightCard from "../components/react/SpotlightCard";
 import Magnetic from "../components/react/Magnetic";
 import ChapterDots from "../components/react/ChapterDots";
+import InteractiveWorkflow from "../components/react/InteractiveWorkflow";
+import InteractiveMaterialAtelier from "../components/react/InteractiveMaterialAtelier";
+import SkiperCssLink from "../components/react/SkiperCssLink";
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -22,7 +25,7 @@ const serviceSchema = {
   description="Immersive 3D architectural walkthrough of Casavera Interiors projects."
   schema={serviceSchema}
 >
-  <!-- 3D SCROLLYTELLING BACKGROUND -->
+  <!-- 3D SCROLLYTELLING BACKGROUND (Preserved Exactly) -->
   <FrameSequenceCanvas
     client:load
     desktopFrameCount={300}
@@ -41,17 +44,20 @@ const serviceSchema = {
     className="fixed inset-0 w-full h-full -z-10"
   />
 
-  <!-- MINIMAL CONTENT TO LET THE ANIMATION SHINE -->
-  <!-- Interactive layer: progress, chapter dots, tilt, magnetic — copy & layout unchanged -->
+  <!-- Interactive layer: progress, chapter dots, 3D spotlight, workflow -->
   <ScrollProgressBar client:load />
   <ChapterDots client:load />
-  <div class="relative z-20 text-paper">
+  <div class="relative z-20 text-paper overflow-hidden">
     
     <!-- HERO -->
-    <section id="intro" class="h-[200vh] flex flex-col justify-start pt-[30vh] px-5 md:px-16 scroll-mt-24" aria-label="Introduction">
+    <section id="intro" class="h-[180vh] md:h-[200vh] flex flex-col justify-start pt-[22vh] sm:pt-[26vh] md:pt-[30vh] px-4 sm:px-8 md:px-16 scroll-mt-24" aria-label="Introduction">
       <ScrollLinkedContent client:load className="max-w-4xl mx-auto w-full text-center">
-        <h1 class="text-6xl md:text-9xl font-display leading-tight mb-8" aria-label="The Experience.">
-          <!-- Interactive letters: hover to lift, same text -->
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brass/40 bg-[#064E3B]/40 text-brass-light text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase mb-4 sm:mb-6 shadow-md">
+          <span className="w-1.5 h-1.5 rounded-full bg-brass animate-pulse"></span>
+          Dubai Architectural Atelier
+        </div>
+        <h1 class="text-5xl sm:text-7xl md:text-9xl font-display leading-tight mb-6 sm:mb-8" aria-label="The Experience.">
+          <!-- Interactive letters: hover to lift -->
           <span aria-hidden="true">
             {"The Experience.".split("").map((ch, i) => (
               <span
@@ -63,103 +69,140 @@ const serviceSchema = {
             ))}
           </span>
         </h1>
-        <p class="text-xl md:text-2xl font-light opacity-80 leading-relaxed max-w-2xl mx-auto">
-          Scroll down to explore our architectural vision.
+        <p class="text-base sm:text-xl md:text-2xl font-light opacity-90 leading-relaxed max-w-2xl mx-auto px-2">
+          Scroll down to explore our architectural vision and interactive workflows.
         </p>
         <!-- Scroll cue: animated + clickable, scrolls to next chapter -->
         <a
           href="#craft"
-          class="group mt-10 inline-flex flex-col items-center gap-2 text-xs tracking-[0.25em] uppercase opacity-70 hover:opacity-100 transition-opacity"
+          class="group mt-8 sm:mt-10 inline-flex flex-col items-center gap-2 text-xs tracking-[0.25em] uppercase opacity-80 hover:opacity-100 transition-opacity"
           aria-label="Scroll to Crafted section"
         >
-          <span>Scroll</span>
-          <span class="flex w-6 h-10 rounded-full border border-paper/30 items-start justify-center p-1.5 group-hover:border-brass-light transition-colors">
-            <span class="w-1 h-2 rounded-full bg-paper group-hover:bg-brass-light animate-bounce"></span>
+          <span class="text-brass-light">Explore Below</span>
+          <span class="flex w-6 h-10 rounded-full border border-brass/40 items-start justify-center p-1.5 group-hover:border-brass transition-colors">
+            <span class="w-1 h-2 rounded-full bg-brass animate-bounce"></span>
           </span>
         </a>
       </ScrollLinkedContent>
     </section>
 
-    <!-- CREATIVE FEATURE 1 -->
-    <section id="craft" class="h-[200vh] flex flex-col justify-center items-start px-5 md:px-32 scroll-mt-24">
-      <ScrollLinkedContent client:load className="max-w-xl text-left">
-        <TiltCard client:load className="bg-ink/40 backdrop-blur-md p-10 rounded-sm border border-paper/10">
-          <h2 class="text-xs tracking-[0.2em] font-medium opacity-50 uppercase mb-4">Uncompromising Quality</h2>
-          <h3 class="text-4xl md:text-6xl font-display mb-6">Crafted for the Discerning.</h3>
-          <p class="text-paper/70 text-lg leading-relaxed">
-            We source the finest materials globally to construct spaces that are not merely built, but meticulously engineered to perfection.
+    <!-- CREATIVE FEATURE 1 (3D Spotlight Card) -->
+    <section id="craft" class="h-[180vh] md:h-[200vh] flex flex-col justify-center items-start px-4 sm:px-8 md:px-32 scroll-mt-24">
+      <ScrollLinkedContent client:load className="max-w-xl text-left w-full">
+        <SpotlightCard client:load>
+          <div class="inline-block px-2.5 py-0.5 rounded-full border border-brass/30 bg-[#064E3B]/50 text-brass-light text-[10px] tracking-[0.2em] uppercase font-semibold mb-3 sm:mb-4">
+            Uncompromising Quality
+          </div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-display mb-4 sm:mb-5 text-paper leading-tight">Crafted for the Discerning.</h2>
+          <p class="text-paper/80 text-sm sm:text-base md:text-lg leading-relaxed font-light mb-5 sm:mb-6">
+            We source rare Italian Calacatta Oro, hand-brushed champagne brass, and fluted canaletto walnut to engineer spaces of quiet, enduring luxury.
           </p>
-          <!-- Click-to-expand: same section, more depth on demand -->
-          <details class="group mt-6 border-t border-paper/10 pt-4">
-            <summary class="cursor-pointer list-none flex items-center justify-between text-sm tracking-[0.18em] uppercase opacity-70 hover:opacity-100 hover:text-brass-light transition">
-              <span>What this means in practice</span>
-              <span class="text-lg leading-none transition-transform group-open:rotate-45">+</span>
+          <details class="group border-t border-paper/10 pt-4">
+            <summary class="cursor-pointer list-none flex items-center justify-between text-xs tracking-[0.2em] uppercase text-brass-light hover:text-paper transition">
+              <span>Atelier Craftsmanship Details</span>
+              <span class="text-lg leading-none transition-transform group-open:rotate-45 text-brass">+</span>
             </summary>
-            <ul class="mt-4 space-y-2 text-paper/70 text-base leading-relaxed list-disc list-inside">
-              <li>Travertine, oak, walnut &amp; brass — sampled in real daylight</li>
-              <li>Joinery detailed before site work begins</li>
-              <li><a href="/services/bespoke-furniture" class="underline decoration-brass hover:text-brass-light">Bespoke furniture &amp; joinery →</a></li>
+            <ul class="mt-4 space-y-2 text-paper/75 text-xs sm:text-sm leading-relaxed list-disc list-inside">
+              <li>Rare stone slabs bookmatched before fabrication</li>
+              <li>Micro-flush joinery engineered for Dubai climate</li>
+              <li class="pt-2">
+                <SkiperCssLink href="/services/bespoke-furniture" label="Bespoke furniture & joinery" />
+              </li>
             </ul>
           </details>
-        </TiltCard>
+        </SpotlightCard>
       </ScrollLinkedContent>
     </section>
 
-    <!-- CREATIVE FEATURE 2 -->
-    <section id="precision" class="h-[200vh] flex flex-col justify-center items-end px-5 md:px-32 text-right scroll-mt-24" aria-label="Details">
-      <ScrollLinkedContent client:load className="max-w-xl mb-32">
-        <TiltCard client:load className="p-10 bg-ink/40 backdrop-blur-md border border-paper/10 rounded-sm text-right">
-          <h2 class="text-xs tracking-[0.2em] font-medium opacity-50 uppercase mb-4">Precision Engineering</h2>
-          <h3 class="text-4xl md:text-6xl font-display mb-6">Designed with Intent.</h3>
-          <p class="text-paper/70 text-lg leading-relaxed">
-            Every threshold, material choice, and light fixture is meticulously planned in 3D before a single tool hits the site. This guarantees that our original vision survives construction.
+    <!-- CREATIVE FEATURE 2 (3D Spotlight Card) -->
+    <section id="precision" class="h-[180vh] md:h-[200vh] flex flex-col justify-center items-end px-4 sm:px-8 md:px-32 text-right scroll-mt-24" aria-label="Details">
+      <ScrollLinkedContent client:load className="max-w-xl mb-16 sm:mb-32 text-right w-full">
+        <SpotlightCard client:load>
+          <div class="inline-block px-2.5 py-0.5 rounded-full border border-brass/30 bg-[#064E3B]/50 text-brass-light text-[10px] tracking-[0.2em] uppercase font-semibold mb-3 sm:mb-4">
+            Precision Engineering
+          </div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-display mb-4 sm:mb-5 text-paper leading-tight">Designed with Intent.</h2>
+          <p class="text-paper/80 text-sm sm:text-base md:text-lg leading-relaxed font-light mb-5 sm:mb-6">
+            Every threshold, lighting cove, and joinery reveal is coordinated in 3D before a single tool arrives on site. This guarantees the purity of the architecture.
           </p>
-          <!-- Click-to-expand: same section, more depth on demand -->
-          <details class="group mt-6 border-t border-paper/10 pt-4 text-left">
-            <summary class="cursor-pointer list-none flex items-center justify-between text-sm tracking-[0.18em] uppercase opacity-70 hover:opacity-100 hover:text-brass-light transition">
-              <span>How we guarantee it</span>
-              <span class="text-lg leading-none transition-transform group-open:rotate-45">+</span>
+          <details class="group border-t border-paper/10 pt-4 text-left">
+            <summary class="cursor-pointer list-none flex items-center justify-between text-xs tracking-[0.2em] uppercase text-brass-light hover:text-paper transition">
+              <span>Rigorous Site Supervision</span>
+              <span class="text-lg leading-none transition-transform group-open:rotate-45 text-brass">+</span>
             </summary>
-            <ul class="mt-4 space-y-2 text-paper/70 text-base leading-relaxed list-disc list-inside">
-              <li>Full 3D planning of thresholds, light &amp; material junctions</li>
-              <li>One team from drawing to site supervision</li>
-              <li><a href="/services/fit-out" class="underline decoration-brass hover:text-brass-light">Fit-out process →</a></li>
+            <ul class="mt-4 space-y-2 text-paper/75 text-xs sm:text-sm leading-relaxed list-disc list-inside">
+              <li>Full 3D BIM coordination of MEP and ceiling reveals</li>
+              <li>Single point of accountability from blueprint to keys</li>
+              <li class="pt-2">
+                <SkiperCssLink href="/services/fit-out" label="Complete Fit-Out Process" />
+              </li>
             </ul>
           </details>
-        </TiltCard>
+        </SpotlightCard>
       </ScrollLinkedContent>
 
       <!-- SMOOTH PARALLAX SCROLLING TEXT -->
-      <ScrollAnimatedContent client:load distance={80} className="pointer-events-none w-full">
-        <h2 class="text-[10vw] font-display uppercase tracking-widest opacity-30 whitespace-nowrap">
+      <ScrollAnimatedContent client:load distance={80} className="pointer-events-none w-full overflow-hidden">
+        <h2 class="text-[9vw] font-display uppercase tracking-widest text-brass/20 whitespace-nowrap">
           Interior Architecture · Bespoke Design · Curated Spaces
         </h2>
       </ScrollAnimatedContent>
     </section>
 
+    <!-- INTERACTIVE 3D WORKFLOW SECTION -->
+    <section id="workflow" class="min-h-screen flex flex-col justify-center scroll-mt-24 py-12 sm:py-16" aria-label="Workflow Architecture">
+      <InteractiveWorkflow client:load />
+    </section>
+
+    <!-- INTERACTIVE MATERIAL ATELIER SECTION -->
+    <section id="materials" class="min-h-screen flex flex-col justify-center scroll-mt-24 py-12 sm:py-16" aria-label="Material Atelier">
+      <InteractiveMaterialAtelier client:load />
+    </section>
+
     <!-- FINAL SECTION -->
-    <section id="begin" class="h-[150vh] flex flex-col justify-center items-center px-5 md:px-16 text-center scroll-mt-24" aria-label="Outro">
-      <ScrollLinkedContent client:load className="flex flex-col items-center">
-        <h2 class="text-xs tracking-[0.2em] font-medium opacity-50 uppercase mb-8">Ready to Build?</h2>
-        <Magnetic client:load>
-          <a href="/about" class="px-12 py-5 bg-paper text-ink text-sm font-bold tracking-widest hover:bg-brass hover:text-paper transition-colors inline-block mb-6">EXPLORE THE STUDIO</a>
-        </Magnetic>
-        <Magnetic client:load>
-          <a href="/contact" class="px-12 py-5 border border-paper/30 text-paper text-sm font-bold tracking-widest hover:bg-paper hover:text-ink transition-colors inline-block">START A CONVERSATION</a>
-        </Magnetic>
+    <section id="begin" class="h-[120vh] sm:h-[150vh] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 text-center scroll-mt-24" aria-label="Outro">
+      <ScrollLinkedContent client:load className="flex flex-col items-center max-w-2xl w-full">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brass/40 bg-[#064E3B]/40 text-brass-light text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase mb-4 sm:mb-6 shadow-sm">
+          <span>Private Commissions Open</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl md:text-7xl font-display text-paper mb-4 sm:mb-6 leading-tight">
+          Ready to Shape Your Space?
+        </h2>
+        <p className="text-paper/80 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 px-2">
+          Book a private consultation at our Dubai atelier or request a confidential discussion.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center w-full sm:w-auto px-4">
+          <Magnetic client:load>
+            <a
+              href="/contact"
+              className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-emerald-primary text-paper border border-brass text-xs font-bold tracking-[0.2em] uppercase hover:bg-brass hover:text-ink transition-all duration-300 shadow-xl inline-block text-center"
+            >
+              BOOK PRIVATE CONSULTATION
+            </a>
+          </Magnetic>
+          <Magnetic client:load>
+            <a
+              href="/work"
+              className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 border border-paper/30 bg-[#041F18]/50 text-paper text-xs font-bold tracking-[0.2em] uppercase hover:border-brass hover:text-brass-light transition-all duration-300 inline-block text-center"
+            >
+              EXPLORE PORTFOLIO
+            </a>
+          </Magnetic>
+        </div>
       </ScrollLinkedContent>
     </section>
 
     <!-- WATERMARK BAND — hover to pause -->
-    <div class="group w-full overflow-hidden border-t border-paper/10 py-6 bg-ink-soft/40 backdrop-blur-md flex" title="Casavera Interiors">
-      <div class="whitespace-nowrap animate-[marquee_20s_linear_infinite] group-hover:[animation-play-state:paused] flex items-center gap-10 opacity-40">
+    <div class="group w-full overflow-hidden border-t border-brass/20 py-6 sm:py-8 bg-[#041F18]/90 backdrop-blur-md flex" title="Casavera Interiors">
+      <div class="whitespace-nowrap animate-[marquee_25s_linear_infinite] group-hover:[animation-play-state:paused] flex items-center gap-8 sm:gap-12 text-brass/40">
         {[...Array(6)].map((_, i) => (
-          <span class="text-2xl md:text-4xl font-display tracking-[0.3em] uppercase">CASAVERA INTERIORS</span>
+          <span class="text-lg sm:text-2xl md:text-3xl font-display tracking-[0.3em] uppercase">CASAVERA INTERIORS · DUBAI</span>
         ))}
       </div>
-      <div aria-hidden="true" class="whitespace-nowrap animate-[marquee_20s_linear_infinite] group-hover:[animation-play-state:paused] flex items-center gap-10 opacity-40 ml-10">
+      <div aria-hidden="true" class="whitespace-nowrap animate-[marquee_25s_linear_infinite] group-hover:[animation-play-state:paused] flex items-center gap-8 sm:gap-12 text-brass/40 ml-8 sm:ml-12">
         {[...Array(6)].map((_, i) => (
-          <span class="text-2xl md:text-4xl font-display tracking-[0.3em] uppercase">CASAVERA INTERIORS</span>
+          <span class="text-lg sm:text-2xl md:text-3xl font-display tracking-[0.3em] uppercase">CASAVERA INTERIORS · DUBAI</span>
         ))}
       </div>
     </div>

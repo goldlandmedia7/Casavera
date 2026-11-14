@@ -14,11 +14,11 @@ const isActive = (href: string) =>
 <header class="fixed top-0 w-full z-50 transition-all duration-300 text-paper">
   <div id="site-bar" class="glass-warm border-x-0 border-t-0">
     <div class="max-w-7xl mx-auto px-5 md:px-10 py-4 md:py-5 flex items-center justify-between gap-6">
-      <a href="/" class="flex items-center gap-3" aria-label="Casavera Interiors — home">
+      <a href="/" class="flex items-center gap-3.5 group" aria-label="Casavera Interiors — home">
         <img
-          src="/logo.png"
+          src="/logo-mark.png"
           alt="Casavera"
-          class="h-10 w-auto object-contain theme-logo"
+          class="h-10 w-10 rounded-full object-cover ring-1 ring-brass/40 shadow-sm transition-transform duration-300 group-hover:scale-105"
         />
         <span class="font-display tracking-[0.28em] text-base md:text-lg font-medium">CASAVERA</span>
       </a>
@@ -30,7 +30,7 @@ const isActive = (href: string) =>
             aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "transition-colors hover:text-brass-light",
-              isActive(item.href) ? "text-brass-light" : "text-paper/85",
+              isActive(item.href) ? "text-brass-light font-bold" : "text-paper/85",
             ]}
           >
             {item.label.toUpperCase()}
@@ -42,7 +42,7 @@ const isActive = (href: string) =>
         <ThemeToggle client:load />
         <a
           href="/contact"
-          class="hidden md:inline-block text-[0.75rem] font-bold tracking-[0.16em] border border-paper/30 px-5 py-2.5 hover:bg-paper hover:text-ink transition-colors"
+          class="hidden md:inline-block text-[0.75rem] font-bold tracking-[0.16em] border border-brass/40 px-5 py-2.5 bg-emerald-primary/30 hover:bg-brass hover:text-ink transition-colors"
         >
           START A PROJECT
         </a>
@@ -57,7 +57,7 @@ const isActive = (href: string) =>
       </div>
     </div>
 
-    <div id="mobile-menu" class="lg:hidden hidden border-t border-paper/10" role="dialog" aria-label="Site menu">
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-paper/10 bg-ink/95 backdrop-blur-xl" role="dialog" aria-label="Site menu">
       <nav class="px-5 py-6 flex flex-col gap-1 text-paper" aria-label="Mobile">
         {NAV.primary.map((item) => (
           <a
@@ -70,18 +70,18 @@ const isActive = (href: string) =>
             {item.label}
           </a>
         ))}
-        <p class="eyebrow eyebrow-muted mt-6 mb-2">Services</p>
+        <p class="eyebrow text-brass-light/70 mt-6 mb-2">Services</p>
         {NAV.servicesMenu.map((s) => (
-          <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-paper">{s.label}</a>
+          <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-brass-light">{s.label}</a>
         ))}
-        <p class="eyebrow eyebrow-muted mt-6 mb-2">Sectors</p>
+        <p class="eyebrow text-brass-light/70 mt-6 mb-2">Sectors</p>
         {NAV.sectorsMenu.map((s) => (
-          <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-paper">{s.label}</a>
+          <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-brass-light">{s.label}</a>
         ))}
-        <a href="/contact" class="mt-6 text-center text-sm font-bold tracking-[0.16em] bg-paper text-ink px-6 py-4">
+        <a href="/contact" class="mt-6 text-center text-sm font-bold tracking-[0.16em] bg-emerald-primary text-paper border border-brass/50 px-6 py-4 hover:bg-brass hover:text-ink transition-colors">
           START A PROJECT
         </a>
-        <a href={SITE.whatsapp} class="mt-3 text-center text-sm font-bold tracking-[0.16em] border border-paper/30 px-6 py-4">
+        <a href={SITE.whatsapp} class="mt-3 text-center text-sm font-bold tracking-[0.16em] border border-paper/30 px-6 py-4 hover:border-brass transition-colors">
           WHATSAPP US
         </a>
       </nav>
@@ -109,7 +109,7 @@ const isActive = (href: string) =>
     }
     const onScroll = () => {
       const y = window.scrollY || 0;
-      if (bar) bar.style.background = y > 24 ? "rgba(28,26,23,0.72)" : "";
+      if (bar) bar.style.background = y > 24 ? "rgba(4,31,24,0.88)" : "";
       if (prog) {
         const h = document.documentElement.scrollHeight - window.innerHeight;
         prog.style.width = h > 0 ? Math.min(100, (y / h) * 100) + "%" : "0";
@@ -119,10 +119,3 @@ const isActive = (href: string) =>
     window.addEventListener("scroll", onScroll, { passive: true });
   })();
 </script>
-
-<style>
-  /* The "light" data-theme uses dark ink/paper colors so it is visually dark. We invert the black logo to make it visible. */
-  :global(html[data-theme="light"]) .theme-logo {
-    filter: invert(1) brightness(2);
-  }
-</style>

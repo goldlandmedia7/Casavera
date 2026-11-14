@@ -3,72 +3,72 @@ import { SITE, NAV } from "../../data/site";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink text-paper pt-24 pb-10 px-5 md:px-10">
+<footer class="bg-ink text-paper pt-24 pb-10 px-5 md:px-10 border-t border-brass/20">
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
       <div class="md:col-span-5">
-        <a href="/" class="block max-w-sm mb-8" aria-label="Casavera Interiors — home">
+        <a href="/" class="block max-w-sm mb-8 group" aria-label="Casavera Interiors — home">
           <img
             src="/logo.png"
             alt="Casavera Interiors — Spaces With Intent"
-            width="768"
-            height="512"
+            width="1100"
+            height="600"
             loading="lazy"
             decoding="async"
-            class="w-full max-w-sm h-auto border border-paper/15"
+            class="w-full max-w-sm h-auto rounded-sm border border-brass/30 shadow-lg group-hover:border-brass transition-colors"
           />
         </a>
-        <p class="eyebrow text-brass-light mb-6">Casavera Interiors — Dubai</p>
+        <p class="eyebrow text-brass-light mb-6 tracking-[0.25em]">Casavera Interiors — Dubai</p>
         <h2 class="text-4xl md:text-6xl font-display leading-[1.05] mb-8">
           Let's build<br />something<br />worth keeping.
         </h2>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/contact" class="px-7 py-4 bg-paper text-ink text-xs font-bold tracking-[0.16em] hover:bg-brass hover:text-paper transition-colors text-center">
+          <a href="/contact" class="px-7 py-4 bg-emerald-primary border border-brass/50 text-paper text-xs font-bold tracking-[0.16em] hover:bg-brass hover:text-ink transition-colors text-center">
             BOOK A CONSULTATION
           </a>
-          <a href={SITE.whatsapp} class="px-7 py-4 border border-paper/30 text-xs font-bold tracking-[0.16em] hover:border-paper transition-colors text-center">
+          <a href={SITE.whatsapp} class="px-7 py-4 border border-brass/40 text-xs font-bold tracking-[0.16em] hover:border-brass hover:text-brass-light transition-colors text-center">
             WHATSAPP
           </a>
         </div>
       </div>
 
       <nav class="md:col-span-2" aria-label="Studio">
-        <h3 class="eyebrow eyebrow-muted mb-5">Studio</h3>
+        <h3 class="eyebrow text-brass-light/80 mb-5">Studio</h3>
         <ul class="space-y-3 text-paper/80 text-[0.95rem]">
-          <li><a class="hover:text-paper" href="/work">Work</a></li>
-          <li><a class="hover:text-paper" href="/services">Services</a></li>
-          <li><a class="hover:text-paper" href="/studio">Studio</a></li>
-          <li><a class="hover:text-paper" href="/journal">Journal</a></li>
-          <li><a class="hover:text-paper" href="/contact">Contact</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href="/work">Work</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href="/services">Services</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href="/studio">Studio</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href="/journal">Journal</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href="/contact">Contact</a></li>
         </ul>
       </nav>
 
       <nav class="md:col-span-3" aria-label="Expertise">
-        <h3 class="eyebrow eyebrow-muted mb-5">Expertise</h3>
+        <h3 class="eyebrow text-brass-light/80 mb-5">Expertise</h3>
         <ul class="space-y-3 text-paper/80 text-[0.95rem]">
           {NAV.servicesMenu.slice(0, 6).map((s) => (
-            <li><a class="hover:text-paper" href={s.href}>{s.label}</a></li>
+            <li><a class="hover:text-brass-light transition-colors" href={s.href}>{s.label}</a></li>
           ))}
         </ul>
-        <h3 class="eyebrow eyebrow-muted mt-8 mb-5">Sectors</h3>
+        <h3 class="eyebrow text-brass-light/80 mt-8 mb-5">Sectors</h3>
         <ul class="space-y-3 text-paper/80 text-[0.95rem]">
           {NAV.sectorsMenu.map((s) => (
-            <li><a class="hover:text-paper" href={s.href}>{s.label}</a></li>
+            <li><a class="hover:text-brass-light transition-colors" href={s.href}>{s.label}</a></li>
           ))}
         </ul>
       </nav>
 
       <div class="md:col-span-2">
-        <h3 class="eyebrow eyebrow-muted mb-5">Contact</h3>
+        <h3 class="eyebrow text-brass-light/80 mb-5">Contact</h3>
         <ul class="space-y-3 text-paper/80 text-[0.95rem]">
-          <li><a class="hover:text-paper" href={SITE.phoneHref}>{SITE.phone}</a></li>
-          <li><a class="hover:text-paper" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href={SITE.phoneHref}>{SITE.phone}</a></li>
+          <li><a class="hover:text-brass-light transition-colors" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
           <li class="text-paper/60">{SITE.address}</li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-20 pt-7 border-t border-paper/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-paper/40">
+    <div class="mt-20 pt-7 border-t border-paper/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-paper/50">
       <p>© {year} {SITE.name}. All rights reserved.</p>
       <p>Interior Design · Architecture · Fit-Out · Bespoke Furniture — {SITE.city}, {SITE.country}</p>
     </div>

@@ -9,6 +9,8 @@ const CHAPTERS: Chapter[] = [
   { id: 'intro', label: 'Intro' },
   { id: 'craft', label: 'Craft' },
   { id: 'precision', label: 'Precision' },
+  { id: 'workflow', label: 'Workflow' },
+  { id: 'materials', label: 'Atelier' },
   { id: 'begin', label: 'Begin' },
 ];
 

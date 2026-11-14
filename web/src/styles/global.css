@@ -8,11 +8,28 @@
   --color-brass: var(--theme-brass);
   --color-brass-light: var(--theme-brass-light);
   --color-brass-deep: var(--theme-brass-deep);
-  --color-walnut: #4A3627;
-  --color-pine: #2B342C;
-  --color-stone: #8A8175;
-  --color-line: rgba(28, 26, 23, 0.14);
-  --color-line-light: rgba(241, 233, 216, 0.16);
+
+  /* CASAVERA Brand Palette Tokens — Emerald & Gold */
+  --color-emerald-primary: #064E3B;
+  --color-emerald-rich: #047857;
+  --color-emerald-deep: #032B21;
+  --color-emerald-soft: #D1FAE5;
+  --color-emerald-surface: #041F18;
+
+  --color-gold-primary: #D4AF37;
+  --color-gold-light: #F5E7B2;
+  --color-gold-champagne: #E6D5AC;
+  --color-gold-deep: #B38E22;
+
+  --color-canvas-ivory: #FAF9F4;
+  --color-text-charcoal: #202820;
+
+  /* Architectural and contextual tones */
+  --color-walnut: #042C21;
+  --color-pine: #064E3B;
+  --color-stone: #737B74;
+  --color-line: var(--theme-line);
+  --color-line-light: var(--theme-line-light);
 
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
@@ -28,26 +45,28 @@
 }
 
 :root, html[data-theme="dark"] {
-  --theme-ink: #1C1A17;
-  --theme-ink-soft: #2A2620;
-  --theme-paper: #F1E9D8;
-  --theme-paper-soft: #FBF8F2;
-  --theme-brass: #A6784B;
-  --theme-brass-light: #C9A26C;
-  --theme-brass-deep: #7E5A34;
+  --theme-ink: #041F18;            /* Deepest Emerald Nocturne background */
+  --theme-ink-soft: #082D23;       /* Rich Deep Emerald for secondary surfaces */
+  --theme-paper: #FAF9F4;          /* Warm Ivory text */
+  --theme-paper-soft: #FFFFFF;     /* Bright White highlights */
+  --theme-brass: #D4AF37;          /* Premium Warm Gold accent */
+  --theme-brass-light: #F5E7B2;    /* Champagne Gold highlight */
+  --theme-brass-deep: #B38E22;     /* Deep burnished Gold */
+  --theme-line: rgba(212, 175, 55, 0.22);
+  --theme-line-light: rgba(212, 175, 55, 0.35);
 }
 
 html[data-theme="light"] {
-  --theme-ink: #FBF8F2;
-  --theme-ink-soft: #F1E9D8;
-  --theme-paper: #1C1A17;
-  --theme-paper-soft: #2A2620;
-  --theme-brass: #A6784B;
-  --theme-brass-light: #7E5A34;
-  --theme-brass-deep: #C9A26C;
+  --theme-ink: #FAF9F4;            /* Warm Ivory background */
+  --theme-ink-soft: #F4F1E8;       /* Soft Linen Ivory for secondary surfaces */
+  --theme-paper: #1B241E;          /* Deep Charcoal / Botanical Dark Green text */
+  --theme-paper-soft: #2D3A31;     /* Muted Charcoal */
+  --theme-brass: #064E3B;          /* Deep Emerald primary accent in light mode */
+  --theme-brass-light: #D4AF37;    /* Warm Gold secondary accent */
+  --theme-brass-deep: #032B21;     /* Rich Deep Emerald */
+  --theme-line: rgba(6, 78, 59, 0.16);
+  --theme-line-light: rgba(212, 175, 55, 0.40);
 }
-
-
 
 @layer base {
   html {
@@ -56,7 +75,7 @@ html[data-theme="light"] {
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased selection:bg-brass selection:text-paper;
+    @apply bg-paper text-ink font-sans antialiased selection:bg-emerald-primary selection:text-paper;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -69,14 +88,14 @@ html[data-theme="light"] {
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brass);
+    outline: 2px solid #D4AF37;
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   ::selection {
-    background: var(--color-brass);
-    color: var(--color-paper-soft);
+    background: #064E3B;
+    color: #FAF9F4;
   }
 
   img {
@@ -114,58 +133,66 @@ html[data-theme="light"] {
   }
 
   .eyebrow-muted {
-    opacity: 0.55;
+    opacity: 0.65;
   }
 
   /* Thin architectural rule */
   .rule {
     height: 1px;
     background: currentColor;
-    opacity: 0.18;
+    opacity: 0.22;
   }
 
-  /* Warm glass — nav, filters, floating utilities only */
+  /* Warm emerald & gold glass — nav, filters, floating utilities */
   .glass-warm {
-    background: rgba(28, 26, 23, 0.32);
-    backdrop-filter: blur(14px) saturate(1.1);
-    -webkit-backdrop-filter: blur(14px) saturate(1.1);
-    border: 1px solid rgba(241, 233, 216, 0.14);
+    background: rgba(4, 31, 24, 0.82);
+    backdrop-filter: blur(16px) saturate(1.15);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    border: 1px solid rgba(212, 175, 55, 0.24);
   }
   .glass-paper {
-    background: rgba(251, 248, 242, 0.72);
-    backdrop-filter: blur(14px) saturate(1.05);
-    -webkit-backdrop-filter: blur(14px) saturate(1.05);
-    border: 1px solid rgba(28, 26, 23, 0.1);
+    background: rgba(250, 249, 244, 0.88);
+    backdrop-filter: blur(16px) saturate(1.05);
+    -webkit-backdrop-filter: blur(16px) saturate(1.05);
+    border: 1px solid rgba(6, 78, 59, 0.18);
   }
 
-  /* Concept visual — honest CSS/SVG placeholder, never fake photography */
+  /* Luxury Glows */
+  .glow-gold {
+    box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.35);
+  }
+  .glow-emerald {
+    box-shadow: 0 0 50px -10px rgba(6, 78, 59, 0.55);
+  }
+
+  /* Concept visual placeholder */
   .concept-visual {
     position: relative;
     overflow: hidden;
-    background: rgba(28, 26, 23, 0.2);
-    border: 1px solid rgba(241, 233, 216, 0.15);
+    background: rgba(4, 31, 24, 0.45);
+    border: 1px solid rgba(212, 175, 55, 0.25);
   }
   .concept-visual::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(241, 233, 216, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(241, 233, 216, 0.07) 1px, transparent 1px);
+      linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(80% 80% at 50% 40%, black 30%, transparent 100%);
   }
   .concept-visual-light {
-    background: rgba(28, 26, 23, 0.2);
-    border: 1px solid rgba(241, 233, 216, 0.15);
+    background: rgba(250, 249, 244, 0.65);
+    border: 1px solid rgba(6, 78, 59, 0.18);
   }
   .concept-visual-light::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(241, 233, 216, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(241, 233, 216, 0.07) 1px, transparent 1px);
+      linear-gradient(rgba(6, 78, 59, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(6, 78, 59, 0.08) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(80% 80% at 50% 40%, black 30%, transparent 100%);
   }
@@ -202,7 +229,7 @@ html[data-theme="light"] {
   }
 }
 
-/* Subtle entrance — CSS first, respects reduced motion */
+/* Subtle entrance */
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
