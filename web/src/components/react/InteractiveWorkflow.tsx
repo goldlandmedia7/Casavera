@@ -28,7 +28,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     ],
     metric: '100%',
     metricLabel: 'Spatial Intent Resolved',
-    image: '/images/assets/08_home_decor_lifestyle_store.jpg',
+    image: '/images/hd_villa_living.jpg',
   },
   {
     id: 'material',
@@ -44,7 +44,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     ],
     metric: '8K',
     metricLabel: 'CGI Precision Standard',
-    image: '/images/assets/06_restaurant.jpg',
+    image: '/images/hd_marble_brass.jpg',
   },
   {
     id: 'engineering',
@@ -60,7 +60,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     ],
     metric: '0mm',
     metricLabel: 'Tolerance Tolerance Gap',
-    image: '/images/assets/03_fashion_apparel_store.jpg',
+    image: '/images/hd_joinery_atelier.jpg',
   },
   {
     id: 'handover',
@@ -76,7 +76,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     ],
     metric: 'Day 1',
     metricLabel: 'Ready for Living',
-    image: '/images/assets/09_salon_spa.jpg',
+    image: '/images/hd_dining_penthouse.jpg',
   },
 ];
 

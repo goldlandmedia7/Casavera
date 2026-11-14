@@ -119,30 +119,32 @@ export default function FrameSequenceCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Cap DPR to 1.5 for significant mobile performance improvements
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    // Crisp High-DPI rendering (supports up to 2.5x for Retina and 4K displays)
+    const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2.5) : 1;
     const rect = canvas.getBoundingClientRect();
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
     
-    if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
     
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'medium';
+    ctx.imageSmoothingQuality = 'high';
 
     const img = images[frameIndex];
+    if (!img || !img.width || !img.height) return;
     
-    // Draw image covering the canvas (object-fit: cover equivalent)
-    const scale = Math.max(rect.width / img.width, rect.height / img.height);
-    const x = (rect.width / 2) - (img.width / 2) * scale;
-    const y = (rect.height / 2) - (img.height / 2) * scale;
+    // Draw image covering the canvas at full hardware pixel density
+    const scale = Math.max(targetW / img.width, targetH / img.height);
+    const drawW = img.width * scale;
+    const drawH = img.height * scale;
+    const x = (targetW - drawW) / 2;
+    const y = (targetH - drawH) / 2;
     
-    ctx.clearRect(0, 0, rect.width, rect.height);
-    
-    // Remove heavy ctx operations for mobile performance
-    ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+    ctx.clearRect(0, 0, targetW, targetH);
+    ctx.drawImage(img, x, y, drawW, drawH);
   };
 
   // Set target frame on scroll

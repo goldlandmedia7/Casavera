@@ -23,7 +23,7 @@ const MATERIALS: MaterialItem[] = [
     finish: 'Micro-bevelled Honed Matte',
     primaryColor: '#F5EFE6',
     accentColor: '#D4AF37',
-    image: '/images/assets/08_home_decor_lifestyle_store.jpg',
+    image: '/images/hd_marble_brass.jpg',
   },
   {
     id: 'brass',
@@ -34,7 +34,7 @@ const MATERIALS: MaterialItem[] = [
     finish: 'Directional Hand-Brushed',
     primaryColor: '#D4AF37',
     accentColor: '#064E3B',
-    image: '/images/assets/06_restaurant.jpg',
+    image: '/images/hd_marble_brass.jpg',
   },
   {
     id: 'walnut',
@@ -45,7 +45,7 @@ const MATERIALS: MaterialItem[] = [
     finish: 'Zero-VOC Natural Oil',
     primaryColor: '#2B1E16',
     accentColor: '#D4AF37',
-    image: '/images/assets/01_flower_shop.jpg',
+    image: '/images/hd_joinery_atelier.jpg',
   },
   {
     id: 'emerald-velvet',
@@ -56,7 +56,7 @@ const MATERIALS: MaterialItem[] = [
     finish: 'Double-Woven Silk Pile',
     primaryColor: '#064E3B',
     accentColor: '#D4AF37',
-    image: '/images/assets/04_cafe_coffee_shop.jpg',
+    image: '/images/hd_dining_penthouse.jpg',
   },
 ];
 

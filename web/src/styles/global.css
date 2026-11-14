@@ -101,6 +101,15 @@ html[data-theme="light"] {
   img {
     max-width: 100%;
     height: auto;
+    image-rendering: -webkit-optimize-contrast;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  canvas {
+    image-rendering: -webkit-optimize-contrast;
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 }
 
