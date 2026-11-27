@@ -9,30 +9,30 @@
   --color-brass-light: var(--theme-brass-light);
   --color-brass-deep: var(--theme-brass-deep);
 
-  /* CASAVERA Brand Palette Tokens — Emerald & Gold */
-  --color-emerald-primary: #064E3B;
-  --color-emerald-rich: #047857;
-  --color-emerald-deep: #032B21;
-  --color-emerald-soft: #D1FAE5;
-  --color-emerald-surface: #041F18;
+  /* CASAVERA Brand Palette Tokens — Deep Forest Green (#173F32) & Champagne Gold (#C6A15B) */
+  --color-emerald-primary: #173F32;
+  --color-emerald-rich: #1F5141;
+  --color-emerald-deep: #0E2920;
+  --color-emerald-soft: #DCE8E2;
+  --color-emerald-surface: #123328;
 
-  --color-gold-primary: #D4AF37;
-  --color-gold-light: #F5E7B2;
-  --color-gold-champagne: #E6D5AC;
-  --color-gold-deep: #B38E22;
+  --color-gold-primary: #C6A15B;
+  --color-gold-light: #E2C891;
+  --color-gold-champagne: #C6A15B;
+  --color-gold-deep: #9A7A3E;
 
-  --color-canvas-ivory: #FAF9F4;
-  --color-text-charcoal: #202820;
+  --color-canvas-ivory: #F7F4EC;
+  --color-text-charcoal: #173F32;
 
   /* Architectural and contextual tones */
-  --color-walnut: #042C21;
-  --color-pine: #064E3B;
-  --color-stone: #737B74;
+  --color-walnut: #0E2920;
+  --color-pine: #173F32;
+  --color-stone: #6B7C74;
   --color-line: var(--theme-line);
   --color-line-light: var(--theme-line-light);
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
   @keyframes marquee {
     from {
@@ -45,27 +45,27 @@
 }
 
 :root, html[data-theme="dark"] {
-  --theme-ink: #041F18;            /* Deepest Emerald Nocturne background */
-  --theme-ink-soft: #082D23;       /* Rich Deep Emerald for secondary surfaces */
-  --theme-paper: #FAF9F4;          /* Warm Ivory text */
-  --theme-paper-soft: #FFFFFF;     /* Bright White highlights */
-  --theme-brass: #D4AF37;          /* Premium Warm Gold accent */
-  --theme-brass-light: #F5E7B2;    /* Champagne Gold highlight */
-  --theme-brass-deep: #B38E22;     /* Deep burnished Gold */
-  --theme-line: rgba(212, 175, 55, 0.22);
-  --theme-line-light: rgba(212, 175, 55, 0.35);
+  --theme-ink: #173F32;            /* Deep Forest Green primary canvas */
+  --theme-ink-soft: #123328;       /* Deep Canopy for secondary surfaces */
+  --theme-paper: #F7F4EC;          /* Warm Alabaster text */
+  --theme-paper-soft: #FFFFFF;     /* Bright Alabaster highlights */
+  --theme-brass: #C6A15B;          /* Champagne Gold primary accent */
+  --theme-brass-light: #E2C891;    /* Pale Champagne highlight */
+  --theme-brass-deep: #9A7A3E;     /* Burnished Champagne */
+  --theme-line: rgba(198, 161, 91, 0.24);
+  --theme-line-light: rgba(198, 161, 91, 0.38);
 }
 
 html[data-theme="light"] {
-  --theme-ink: #FAF9F4;            /* Warm Ivory background */
-  --theme-ink-soft: #F4F1E8;       /* Soft Linen Ivory for secondary surfaces */
-  --theme-paper: #1B241E;          /* Deep Charcoal / Botanical Dark Green text */
-  --theme-paper-soft: #2D3A31;     /* Muted Charcoal */
-  --theme-brass: #064E3B;          /* Deep Emerald primary accent in light mode */
-  --theme-brass-light: #D4AF37;    /* Warm Gold secondary accent */
-  --theme-brass-deep: #032B21;     /* Rich Deep Emerald */
-  --theme-line: rgba(6, 78, 59, 0.16);
-  --theme-line-light: rgba(212, 175, 55, 0.40);
+  --theme-ink: #F7F4EC;            /* Warm Alabaster background */
+  --theme-ink-soft: #EFECE2;       /* Soft Linen Alabaster for secondary surfaces */
+  --theme-paper: #173F32;          /* Deep Forest Green primary ink */
+  --theme-paper-soft: #1F5141;     /* Elevated Forest Green */
+  --theme-brass: #173F32;          /* Deep Forest Green primary accent on light */
+  --theme-brass-light: #9A7A3E;    /* Burnished Champagne Gold (WCAG contrast on light) */
+  --theme-brass-deep: #7D622E;     /* Deep Champagne */
+  --theme-line: rgba(23, 63, 50, 0.18);
+  --theme-line-light: rgba(198, 161, 91, 0.45);
 }
 
 @layer base {
@@ -79,7 +79,7 @@ html[data-theme="light"] {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-light;
+    @apply font-display font-normal tracking-[-0.01em];
     text-wrap: balance;
   }
 
@@ -88,14 +88,14 @@ html[data-theme="light"] {
   }
 
   :focus-visible {
-    outline: 2px solid #D4AF37;
+    outline: 2px solid #C6A15B;
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 1px;
   }
 
   ::selection {
-    background: #064E3B;
-    color: #FAF9F4;
+    background: #173F32;
+    color: #F7F4EC;
   }
 
   img {
@@ -152,56 +152,88 @@ html[data-theme="light"] {
     opacity: 0.22;
   }
 
-  /* Warm emerald & gold glass — nav, filters, floating utilities */
+  /* Deep Forest & Champagne glass — nav, filters, architectural utilities */
   .glass-warm {
-    background: rgba(4, 31, 24, 0.82);
-    backdrop-filter: blur(16px) saturate(1.15);
-    -webkit-backdrop-filter: blur(16px) saturate(1.15);
-    border: 1px solid rgba(212, 175, 55, 0.24);
+    background: rgba(23, 63, 50, 0.88);
+    backdrop-filter: blur(18px) saturate(1.1);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    border: 1px solid rgba(198, 161, 91, 0.28);
+  }
+  html[data-theme="light"] .glass-warm {
+    background: rgba(247, 244, 236, 0.92);
+    border: 1px solid rgba(23, 63, 50, 0.16);
   }
   .glass-paper {
-    background: rgba(250, 249, 244, 0.88);
-    backdrop-filter: blur(16px) saturate(1.05);
-    -webkit-backdrop-filter: blur(16px) saturate(1.05);
-    border: 1px solid rgba(6, 78, 59, 0.18);
+    background: rgba(247, 244, 236, 0.90);
+    backdrop-filter: blur(18px) saturate(1.05);
+    -webkit-backdrop-filter: blur(18px) saturate(1.05);
+    border: 1px solid rgba(23, 63, 50, 0.18);
+  }
+
+  /* Architectural Plate Frame — sharp 1px gold hairline + subtle corner ticks */
+  .editorial-plate {
+    position: relative;
+    background: rgba(23, 63, 50, 0.90);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(198, 161, 91, 0.36);
+    box-shadow: 0 24px 60px -15px rgba(10, 28, 22, 0.55);
+  }
+  html[data-theme="light"] .editorial-plate {
+    background: rgba(247, 244, 236, 0.94);
+    border: 1px solid rgba(23, 63, 50, 0.24);
+    box-shadow: 0 24px 60px -15px rgba(23, 63, 50, 0.18);
+  }
+
+  /* 3D Canvas Atmospheric Scrim — adapts cleanly to Dark & Light Mode */
+  .canvas-scrim {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(23, 63, 50, 0.14) 0%, rgba(14, 41, 32, 0.58) 100%),
+      linear-gradient(to bottom, rgba(23, 63, 50, 0.34) 0%, rgba(14, 41, 32, 0.18) 45%, rgba(14, 41, 32, 0.64) 100%);
+    transition: background 0.3s ease;
+  }
+  html[data-theme="light"] .canvas-scrim {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(247, 244, 236, 0.52) 0%, rgba(247, 244, 236, 0.78) 100%),
+      linear-gradient(to bottom, rgba(247, 244, 236, 0.65) 0%, rgba(247, 244, 236, 0.45) 45%, rgba(247, 244, 236, 0.78) 100%);
   }
 
   /* Luxury Glows */
   .glow-gold {
-    box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.35);
+    box-shadow: 0 0 40px -10px rgba(198, 161, 91, 0.35);
   }
   .glow-emerald {
-    box-shadow: 0 0 50px -10px rgba(6, 78, 59, 0.55);
+    box-shadow: 0 0 50px -10px rgba(23, 63, 50, 0.55);
   }
 
   /* Concept visual placeholder */
   .concept-visual {
     position: relative;
     overflow: hidden;
-    background: rgba(4, 31, 24, 0.45);
-    border: 1px solid rgba(212, 175, 55, 0.25);
+    background: rgba(23, 63, 50, 0.45);
+    border: 1px solid rgba(198, 161, 91, 0.28);
   }
   .concept-visual::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      linear-gradient(rgba(198, 161, 91, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(198, 161, 91, 0.08) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(80% 80% at 50% 40%, black 30%, transparent 100%);
   }
   .concept-visual-light {
-    background: rgba(250, 249, 244, 0.65);
-    border: 1px solid rgba(6, 78, 59, 0.18);
+    background: rgba(247, 244, 236, 0.70);
+    border: 1px solid rgba(23, 63, 50, 0.18);
   }
   .concept-visual-light::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(6, 78, 59, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(6, 78, 59, 0.08) 1px, transparent 1px);
+      linear-gradient(rgba(23, 63, 50, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 63, 50, 0.08) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: radial-gradient(80% 80% at 50% 40%, black 30%, transparent 100%);
   }

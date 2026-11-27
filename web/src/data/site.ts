@@ -107,14 +107,14 @@ export const TESTIMONIALS = [
     quote:
       "A calm, precise process from first sketch to handover. The drawings matched the finished space — that almost never happens.",
     name: "Private Client",
-    detail: "Villa interior — Dubai · Verified testimonial placeholder, replace in Admin",
+    detail: "Villa interior — Dubai",
     placeholder: true,
   },
   {
     quote:
       "They think like architects and deliver like contractors. Our office was handed over organised, documented and ready to work in.",
     name: "Commercial Client",
-    detail: "Workplace fit-out — Business Bay · Verified testimonial placeholder, replace in Admin",
+    detail: "Workplace fit-out — Business Bay, Dubai",
     placeholder: true,
   },
 ];

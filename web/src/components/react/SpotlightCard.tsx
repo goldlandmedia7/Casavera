@@ -4,53 +4,42 @@ import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 interface Props {
   children: React.ReactNode;
   className?: string;
-  spotlightColor?: string;
-  borderColor?: string;
 }
 
 /**
- * Inspired by Vengeance UI 3D Spotlight Card.
- * Combines 3D gyro perspective tilt, mouse-tracking dynamic specular highlight,
- * and a glowing gold/emerald border that illuminates on hover.
+ * Architectural Editorial Plate:
+ * Deep Forest Green (#173F32) surface with 1px Champagne Gold (#C6A15B) hairline border,
+ * draughtsman corner registration ticks, and restrained 3D perspective tilt.
  */
-export default function SpotlightCard({
-  children,
-  className = '',
-  spotlightColor = 'rgba(212, 175, 55, 0.15)',
-  borderColor = 'rgba(212, 175, 55, 0.45)',
-}: Props) {
+export default function SpotlightCard({ children, className = '' }: Props) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Smooth spring physics for 3D tilt
-  const springConfig = { damping: 20, stiffness: 180 };
+  const springConfig = { damping: 24, stiffness: 160 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [7, -7]);
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-7, 7]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [3.5, -3.5]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-3.5, 3.5]);
 
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!cardRef.current) return;
+      const rect = cardRef.current.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      setMousePos({ x, y });
+      mouseX.set(x / rect.width - 0.5);
+      mouseY.set(y / rect.height - 0.5);
+    },
+    [mouseX, mouseY]
+  );
 
-    setMousePos({ x, y });
-
-    // Normalize coordinates between -0.5 and 0.5 for tilt
-    const normX = (x / rect.width) - 0.5;
-    const normY = (y / rect.height) - 0.5;
-    mouseX.set(normX);
-    mouseY.set(normY);
-  }, [mouseX, mouseY]);
-
-  const handleMouseEnter = () => setIsHovered(true);
   const handleMouseLeave = () => {
     setIsHovered(false);
     mouseX.set(0);
@@ -61,41 +50,36 @@ export default function SpotlightCard({
     <motion.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
+      onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       style={{
         transformStyle: 'preserve-3d',
         rotateX,
         rotateY,
       }}
-      className={`relative overflow-hidden rounded-md transition-shadow duration-300 will-change-transform ${className}`}
+      className={`relative transition-shadow duration-300 will-change-transform ${className}`}
     >
-      {/* Dynamic Gold/Emerald Border Spotlight Layer */}
-      <div
-        className="pointer-events-none absolute -inset-px rounded-md opacity-0 transition-opacity duration-500"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(450px circle at ${mousePos.x}px ${mousePos.y}px, ${borderColor}, transparent 70%)`,
-        }}
-      />
+      <div className="editorial-plate relative h-full w-full p-7 sm:p-9 md:p-10">
+        {/* Draughtsman corner registration marks */}
+        <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t border-l border-brass" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-3 h-3 border-t border-r border-brass" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-3 h-3 border-b border-l border-brass" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b border-r border-brass" />
 
-      {/* Internal Background and Specular Glow */}
-      <div className="relative h-full w-full rounded-md bg-[#041F18]/85 backdrop-blur-xl border border-paper/10 p-7">
-        {/* Specular Radial Spotlight Follower */}
+        {/* Subtle Champagne Gold specular sheen on hover */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-md opacity-0 transition-opacity duration-300"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
           style={{
             opacity: isHovered ? 1 : 0,
-            background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, ${spotlightColor}, transparent 65%)`,
+            background: `radial-gradient(380px circle at ${mousePos.x}px ${mousePos.y}px, rgba(198, 161, 91, 0.11), transparent 65%)`,
           }}
         />
 
-        {/* Content with 3D elevation */}
-        <div style={{ transform: 'translateZ(24px)' }} className="relative z-10">
+        <div style={{ transform: 'translateZ(18px)' }} className="relative z-10">
           {children}
         </div>
       </div>
     </motion.div>
   );
 }
-

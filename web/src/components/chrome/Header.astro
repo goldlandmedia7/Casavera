@@ -17,10 +17,15 @@ const isActive = (href: string) =>
       <a href="/" class="flex items-center gap-3.5 group" aria-label="Casavera Interiors — home">
         <img
           src="/logo-mark.png"
-          alt="Casavera"
-          class="h-10 w-10 rounded-full object-cover ring-1 ring-brass/40 shadow-sm transition-transform duration-300 group-hover:scale-105"
+          alt="Casavera Interiors"
+          width="44"
+          height="44"
+          class="h-10 w-10 object-cover border border-brass/45 bg-emerald-primary shadow-sm transition-transform duration-300 group-hover:scale-105"
         />
-        <span class="font-display tracking-[0.28em] text-base md:text-lg font-medium">CASAVERA</span>
+        <div class="flex flex-col leading-none">
+          <span class="font-display tracking-[0.28em] text-base md:text-lg font-medium">CASAVERA</span>
+          <span class="text-[9px] tracking-[0.34em] uppercase text-brass-light/85 mt-1">Interiors</span>
+        </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-[0.78rem] font-semibold tracking-[0.14em]" aria-label="Primary">
@@ -42,7 +47,7 @@ const isActive = (href: string) =>
         <ThemeToggle client:load />
         <a
           href="/contact"
-          class="hidden md:inline-block text-[0.75rem] font-bold tracking-[0.16em] border border-brass/40 px-5 py-2.5 bg-emerald-primary/30 hover:bg-brass hover:text-ink transition-colors"
+          class="hidden md:inline-block text-[0.75rem] font-bold tracking-[0.16em] border border-brass/50 px-5 py-2.5 bg-emerald-primary text-canvas-ivory hover:bg-gold-primary hover:text-[#0E2920] transition-colors"
         >
           START A PROJECT
         </a>
@@ -78,7 +83,7 @@ const isActive = (href: string) =>
         {NAV.sectorsMenu.map((s) => (
           <a href={s.href} class="py-2 text-sm text-paper/80 hover:text-brass-light">{s.label}</a>
         ))}
-        <a href="/contact" class="mt-6 text-center text-sm font-bold tracking-[0.16em] bg-emerald-primary text-paper border border-brass/50 px-6 py-4 hover:bg-brass hover:text-ink transition-colors">
+        <a href="/contact" class="mt-6 text-center text-sm font-bold tracking-[0.16em] bg-emerald-primary text-canvas-ivory border border-brass/50 px-6 py-4 hover:bg-gold-primary hover:text-[#0E2920] transition-colors">
           START A PROJECT
         </a>
         <a href={SITE.whatsapp} class="mt-3 text-center text-sm font-bold tracking-[0.16em] border border-paper/30 px-6 py-4 hover:border-brass transition-colors">
