@@ -33,7 +33,7 @@ const serviceSchema = {
     className="fixed inset-0 w-full h-full -z-10"
   />
 
-  <!-- BLANK OPENING HERO — Pure 3D Animation Video (zero content overlaid on top) -->
+  <!-- BLANK OPENING HERO — Pure 3D Animation Video (with Casavera brand mark covering corner watermark) -->
   <section
     class="relative z-40 h-screen w-full overflow-hidden bg-[#0E2920]"
     aria-label="Casavera 3D Animation Showcase"
@@ -47,6 +47,23 @@ const serviceSchema = {
       preload="auto"
       class="w-full h-full object-cover block"
     ></video>
+
+    <!-- Casavera Atelier mark anchored ONLY inside this hero video section to cover the bottom-right sparkle -->
+    <div
+      class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 flex items-center gap-3 px-4 py-2.5 bg-[#0E2920] border border-[#C6A15B]/55 shadow-2xl min-w-[220px]"
+    >
+      <img
+        src="/logo-mark.png"
+        alt="Casavera Interiors"
+        width="36"
+        height="36"
+        class="h-9 w-9 object-cover border border-[#C6A15B]/45 shrink-0"
+      />
+      <div class="flex flex-col leading-none">
+        <span class="font-display tracking-[0.26em] text-sm text-[#F7F4EC]">CASAVERA</span>
+        <span class="text-[9px] tracking-[0.3em] uppercase text-[#E2C891] mt-1">Interiors · Dubai</span>
+      </div>
+    </div>
   </section>
 
   <!-- Interactive layer: progress, architectural scene rail, 3D HUD, spatial callouts -->
