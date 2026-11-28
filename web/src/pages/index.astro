@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import InteriorScene from "../components/react/InteriorScene";
+import HybridExperienceCanvas from "../components/react/HybridExperienceCanvas";
 import ScrollAnimatedContent from "../components/react/ScrollAnimatedContent";
 import ScrollLinkedContent from "../components/react/ScrollLinkedContent";
 import ScrollProgressBar from "../components/react/ScrollProgressBar";
@@ -27,8 +27,8 @@ const serviceSchema = {
   description="Immersive 3D architectural walkthrough of Casavera Interiors projects."
   schema={serviceSchema}
 >
-  <!-- 3D SCROLLYTELLING BACKGROUND — WebGL procedural interior (Three.js) -->
-  <InteriorScene
+  <!-- 3D SCROLLYTELLING BACKGROUND — Stage A (Habitat 25-frame) + Stage B (Poché 3D Walkthrough) -->
+  <HybridExperienceCanvas
     client:load
     className="fixed inset-0 w-full h-full -z-10"
   />
@@ -151,10 +151,10 @@ const serviceSchema = {
           <span class="h-px w-8 bg-brass/70"></span>
         </div>
         <h2 class="text-3xl sm:text-5xl md:text-7xl font-display text-paper mb-4 sm:mb-6 leading-tight">
-          Ready to Shape Your Space?
+          Let's build something worth keeping.
         </h2>
         <p class="text-paper/80 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 px-2">
-          Book a private consultation at our Dubai atelier or request a confidential discussion.
+          Ready to shape your space? Book a private consultation at our Dubai atelier or request a confidential discussion.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center w-full sm:w-auto px-4">
