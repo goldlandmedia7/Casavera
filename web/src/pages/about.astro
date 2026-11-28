@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import CinematicScrollSection from "../components/react/CinematicScrollSection";
+import CinematicVideoHero from "../components/CinematicVideoHero.astro";
 import MaterialShowcase from "../components/react/MaterialShowcase";
 import FinalBrandReveal from "../components/react/FinalBrandReveal";
 import ProjectCard from "../components/ProjectCard.astro";
@@ -40,10 +40,35 @@ const serviceSchema = {
   description="Dubai studio for interior design, architecture, turnkey fit-out and bespoke furniture — villas, workplaces and hospitality by one team."
   schema={serviceSchema}
 >
-  <!-- PRIMARY 3D SCROLLTELLING EXPERIENCE (25-frame architectural transformation) -->
-  <CinematicScrollSection client:load />
+  <!-- HERO — multi-clip 3D animation & architectural film -->
+  <CinematicVideoHero
+    eyebrow="Interior Design · Architecture · Fit-Out · Furniture — Dubai"
+    title="Spaces With Intent."
+    description="Interior architecture, design and turnkey execution for considered spaces across Dubai."
+  >
+    <div slot="actions" class="flex flex-col sm:flex-row gap-4 mt-12">
+      <a href="/contact" class="px-8 py-4 text-sm font-bold tracking-widest transition-colors inline-block text-center bg-paper text-ink hover:bg-brass hover:text-ink">START A PROJECT</a>
+      <a href="/work" class="px-8 py-4 text-sm font-bold tracking-widest transition-colors inline-block text-center border border-paper/40 text-paper hover:bg-paper hover:text-ink">VIEW OUR WORK</a>
+    </div>
+  </CinematicVideoHero>
 
-  <!-- 02 · BRAND POSITIONING & MATERIAL ATELIER -->
+  <!-- 02 · BRAND POSITIONING -->
+  <section class="min-h-[70vh] py-28 px-5 md:px-10 bg-ink text-paper flex items-center relative z-20" aria-label="Positioning">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="eyebrow eyebrow-muted mb-10">Interior Architecture · Design · Fit-Out</h2>
+      <p class="text-4xl md:text-6xl font-display leading-[1.08] mb-8">
+        A space is never only what you see.
+      </p>
+      <p class="text-xl md:text-2xl font-light opacity-80 leading-relaxed max-w-2xl">
+        It is proportion.<br />
+        Material.<br />
+        Light.<br />
+        Movement.<br />
+      </p>
+    </div>
+  </section>
+
+  <!-- 02B · MATERIAL ATELIER -->
   <section class="py-24 px-5 md:px-10 bg-paper text-ink relative z-20" aria-label="Material Atelier">
     <div class="max-w-7xl mx-auto">
       <SectionHead
