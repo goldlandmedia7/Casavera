@@ -33,6 +33,22 @@ const serviceSchema = {
     className="fixed inset-0 w-full h-full -z-10"
   />
 
+  <!-- BLANK OPENING HERO — Pure 3D Animation Video (zero content overlaid on top) -->
+  <section
+    class="relative z-40 h-screen w-full overflow-hidden bg-[#0E2920]"
+    aria-label="Casavera 3D Animation Showcase"
+  >
+    <video
+      src="/videos/casavera-3d-animation.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      class="w-full h-full object-cover block"
+    ></video>
+  </section>
+
   <!-- Interactive layer: progress, architectural scene rail, 3D HUD, spatial callouts -->
   <ScrollProgressBar client:load />
   <ChapterDots client:load />
