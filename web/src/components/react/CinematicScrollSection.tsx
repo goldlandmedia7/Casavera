@@ -112,7 +112,7 @@ export default function CinematicScrollSection() {
     <section
       ref={containerRef}
       aria-label="Casavera 3D Architectural Storytelling"
-      className="relative h-[440vh] bg-[#0E2920] text-[#F7F4EC]"
+      className="relative h-[420vh] bg-[#0E2920] text-[#F7F4EC] overflow-x-clip"
     >
       {/* Sticky 100vh viewport */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">

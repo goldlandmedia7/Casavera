@@ -32,9 +32,12 @@ function isReadyFrame(src: FrameSource | undefined): src is FrameSource {
 }
 
 /**
- * Scroll-synchronized 2D canvas sequence renderer for CASAVERA's 1280x720 WebP architectural frames.
- * Uses progressive keyframe-first preloading, off-main-thread decoding, rAF interpolation,
- * and a static fallback for `prefers-reduced-motion: reduce`.
+ * Scroll-synchronized 2D canvas sequence renderer for CASAVERA's 1280x720 WebP frames.
+ * Features:
+ * - Smooth crossfade blending between adjacent frames for silky motion across 25 frames
+ * - Progressive keyframe-first preloading + off-main-thread decoding
+ * - ResizeObserver redraws so canvas is always crisp and visible
+ * - Automatic scroll offset selection (sticky container vs inline viewport transit)
  */
 export default function ArchitecturalFrameSequence({
   urlBase = '/casavera/room-build/frames/frame-',
@@ -56,15 +59,18 @@ export default function ArchitecturalFrameSequence({
 
   const targetIndexRef = useRef(0);
   const currentIndexRef = useRef(0);
-  const lastDrawnRef = useRef(-1);
+  const lastDrawnValRef = useRef(-1);
   const rafRef = useRef<number | undefined>(undefined);
   const onFrameChangeRef = useRef(onFrameChange);
   onFrameChangeRef.current = onFrameChange;
 
   const effectiveTarget = scrollTargetRef ?? localRef;
+  const scrollOffset: ['start start', 'end end'] | ['start end', 'end start'] =
+    scrollTargetRef ? ['start start', 'end end'] : ['start end', 'end start'];
+
   const { scrollYProgress } = useScroll({
     target: effectiveTarget as React.RefObject<HTMLElement>,
-    offset: ['start start', 'end end'],
+    offset: scrollOffset,
   });
 
   useEffect(() => {
@@ -88,46 +94,60 @@ export default function ArchitecturalFrameSequence({
     return null;
   }, []);
 
-  const drawFrame = useCallback(
-    (localIdx: number) => {
+  const drawBlendedFrame = useCallback(
+    (floatIdx: number) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d', { alpha: false });
       if (!ctx) return;
 
-      const src = findNearestLoaded(localIdx);
-      if (!src) return;
-
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const rect = canvas.getBoundingClientRect();
-      const targetW = Math.max(1, Math.round(rect.width * dpr));
-      const targetH = Math.max(1, Math.round(rect.height * dpr));
+      if (rect.width < 2 || rect.height < 2) return;
 
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
       }
 
+      const clamped = Math.max(0, Math.min(totalCount - 1, floatIdx));
+      const idxA = Math.floor(clamped);
+      const idxB = Math.min(totalCount - 1, idxA + 1);
+      const frac = clamped - idxA;
+
+      const srcA = findNearestLoaded(idxA);
+      const srcB = findNearestLoaded(idxB);
+      if (!srcA && !srcB) return;
+
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
-      // Cover fit preserving 16:9 aspect ratio cleanly
-      const scale = Math.max(targetW / src.width, targetH / src.height);
-      const drawW = src.width * scale;
-      const drawH = src.height * scale;
-      const x = (targetW - drawW) * 0.5;
-      const y = (targetH - drawH) * 0.5;
+      const drawSrc = (src: FrameSource, alpha: number) => {
+        ctx.globalAlpha = alpha;
+        const scale = Math.max(targetW / src.width, targetH / src.height);
+        const drawW = src.width * scale;
+        const drawH = src.height * scale;
+        const x = (targetW - drawW) * 0.5;
+        const y = (targetH - drawH) * 0.5;
+        ctx.drawImage(src, x, y, drawW, drawH);
+      };
 
-      ctx.drawImage(src, x, y, drawW, drawH);
+      if (srcA) drawSrc(srcA, 1);
+      if (srcB && srcB !== srcA && frac > 0.01) {
+        drawSrc(srcB, frac);
+      }
+      ctx.globalAlpha = 1;
     },
-    [findNearestLoaded]
+    [findNearestLoaded, totalCount]
   );
 
   // Progressive keyframe-first loader
   useEffect(() => {
     let mounted = true;
     framesRef.current = new Array(totalCount);
-    lastDrawnRef.current = -1;
+    lastDrawnValRef.current = -1;
 
     const loadOne = async (frameNum: number): Promise<FrameSource | undefined> => {
       const padded = frameNum.toString().padStart(3, '0');
@@ -151,19 +171,17 @@ export default function ArchitecturalFrameSequence({
     };
 
     const run = async () => {
-      // Load first frame (and last frame if reduced motion) immediately
       const initialIdx = reducedMotion ? totalCount - 1 : 0;
       const first = await loadOne(startFrame + initialIdx);
       if (!mounted) return;
       if (first) {
         framesRef.current[initialIdx] = first;
         setFirstLoaded(true);
-        drawFrame(initialIdx);
+        drawBlendedFrame(initialIdx);
       }
 
       if (reducedMotion) return;
 
-      // Priority keyframes (every 4th frame) then fill remaining
       const priority: number[] = [];
       const rest: number[] = [];
       for (let i = 1; i < totalCount; i++) {
@@ -179,8 +197,8 @@ export default function ArchitecturalFrameSequence({
             const src = await loadOne(startFrame + localIdx);
             if (mounted && src) {
               framesRef.current[localIdx] = src;
-              if (Math.abs(Math.round(currentIndexRef.current) - localIdx) <= 1) {
-                drawFrame(Math.round(currentIndexRef.current));
+              if (Math.abs(currentIndexRef.current - localIdx) <= 1.5) {
+                drawBlendedFrame(currentIndexRef.current);
               }
             }
           }
@@ -195,19 +213,20 @@ export default function ArchitecturalFrameSequence({
 
     run();
 
-    const onResize = () => {
-      if (lastDrawnRef.current >= 0) drawFrame(lastDrawnRef.current);
-    };
-    window.addEventListener('resize', onResize, { passive: true });
+    const ro =
+      typeof ResizeObserver !== 'undefined' && canvasRef.current
+        ? new ResizeObserver(() => drawBlendedFrame(currentIndexRef.current))
+        : null;
+    if (ro && canvasRef.current) ro.observe(canvasRef.current);
 
     return () => {
       mounted = false;
-      window.removeEventListener('resize', onResize);
+      ro?.disconnect();
       framesRef.current.forEach((f) => {
         if (typeof ImageBitmap !== 'undefined' && f instanceof ImageBitmap) f.close();
       });
     };
-  }, [urlBase, startFrame, endFrame, totalCount, extension, reducedMotion, drawFrame]);
+  }, [urlBase, startFrame, endFrame, totalCount, extension, reducedMotion, drawBlendedFrame]);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (reducedMotion) return;
@@ -219,7 +238,7 @@ export default function ArchitecturalFrameSequence({
     );
   });
 
-  // Smooth rAF interpolation loop
+  // Smooth rAF interpolation + crossfade loop
   useEffect(() => {
     if (!firstLoaded || reducedMotion) return;
     let prev = performance.now();
@@ -227,12 +246,12 @@ export default function ArchitecturalFrameSequence({
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
-      const alpha = 1 - Math.exp(-12 * dt);
+      const alpha = 1 - Math.exp(-10 * dt);
       currentIndexRef.current += (targetIndexRef.current - currentIndexRef.current) * alpha;
-      const idx = Math.round(currentIndexRef.current);
-      if (idx !== lastDrawnRef.current) {
-        drawFrame(idx);
-        lastDrawnRef.current = idx;
+
+      if (Math.abs(currentIndexRef.current - lastDrawnValRef.current) > 0.004) {
+        drawBlendedFrame(currentIndexRef.current);
+        lastDrawnValRef.current = currentIndexRef.current;
       }
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -241,27 +260,29 @@ export default function ArchitecturalFrameSequence({
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [firstLoaded, reducedMotion, drawFrame]);
+  }, [firstLoaded, reducedMotion, drawBlendedFrame]);
 
-  const fallbackSrc = `${urlBase}${endFrame.toString().padStart(3, '0')}${extension}`;
+  const initialPreviewSrc = `${urlBase}${(reducedMotion ? endFrame : startFrame)
+    .toString()
+    .padStart(3, '0')}${extension}`;
 
   return (
     <div ref={localRef} className={`relative w-full h-full overflow-hidden bg-[#0E2920] ${className}`}>
+      <img
+        src={initialPreviewSrc}
+        alt={ariaLabel}
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
       <canvas
         ref={canvasRef}
         role="img"
         aria-label={ariaLabel}
-        className="w-full h-full block object-cover"
+        className={`relative z-10 w-full h-full block object-cover transition-opacity duration-300 ${
+          firstLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
       />
-      {!firstLoaded && (
-        <img
-          src={fallbackSrc}
-          alt={ariaLabel}
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-          loading="lazy"
-          decoding="async"
-        />
-      )}
     </div>
   );
 }
