@@ -555,6 +555,7 @@ export default function CasaveraInteriorScene({ className = '' }: CasaveraInteri
   return (
     <div className={`pointer-events-none overflow-hidden ${className}`}>
       <Canvas
+        frameloop={heroCovering ? 'never' : 'always'}
         dpr={[1, 1.5]}
         performance={{ min: 0.5 }}
         gl={{
