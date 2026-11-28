@@ -33,10 +33,10 @@ const serviceSchema = {
     className="fixed inset-0 w-full h-full -z-10"
   />
 
-  <!-- BLANK OPENING HERO — Pure 3D Animation Video (zero content overlaid on top) -->
+  <!-- BLANK OPENING HERO — Pure 3D Animation Video (responsive framing on mobile/tablet/desktop) -->
   <section
     id="hero-video-section"
-    class="relative z-[45] h-screen h-[100svh] w-full overflow-hidden bg-[#0E2920]"
+    class="relative z-[45] pt-[68px] sm:pt-[76px] md:pt-0 h-[62vw] min-h-[300px] max-h-[75svh] md:max-h-none md:h-[100svh] w-full overflow-hidden bg-[#0E2920]"
     aria-label="Casavera 3D Animation Showcase"
   >
     <video
@@ -48,7 +48,7 @@ const serviceSchema = {
       playsinline
       preload="auto"
       style="transform: translateZ(0); will-change: transform;"
-      class="w-full h-full object-cover block"
+      class="w-full h-full object-cover object-center block"
     ></video>
   </section>
 
