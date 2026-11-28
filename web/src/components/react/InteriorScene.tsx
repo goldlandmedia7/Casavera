@@ -491,8 +491,9 @@ export default function CasaveraInteriorScene({ className = '' }: CasaveraInteri
     return scrollYProgress.on('change', (v) => { progressRef.current = v; });
   }, [scrollYProgress]);
 
-  // Load all modules client-only
+  // Load Three.js & textures only after hero video is scrolled past (or after idle) so initial video playback has zero stutter
   useEffect(() => {
+    if (heroCovering) return;
     let cancelled = false;
 
     const photoUrls = [
@@ -544,7 +545,7 @@ export default function CasaveraInteriorScene({ className = '' }: CasaveraInteri
     });
 
     return () => { cancelled = true; };
-  }, []);
+  }, [heroCovering]);
 
   if (!ready || !CanvasComp) {
     return (

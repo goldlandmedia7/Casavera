@@ -49,12 +49,13 @@ const alignWrap =
     <video
       data-clip-0
       class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100"
-      style="filter:saturate(1.08) contrast(1.05)"
       src={VIDEO_3D}
       autoplay
+      loop
       muted
       playsinline
-      preload="metadata"
+      preload="auto"
+      style="transform: translateZ(0); will-change: transform; filter:saturate(1.08) contrast(1.05)"
     ></video>
     <video
       data-clip-1
