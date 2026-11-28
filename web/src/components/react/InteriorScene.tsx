@@ -468,7 +468,24 @@ export default function CasaveraInteriorScene({ className = '' }: CasaveraInteri
   const { scrollYProgress } = useScroll();
   const progressRef   = useRef(0);
   const [ready, setReady] = useState(false);
+  const [heroCovering, setHeroCovering] = useState(true);
   const [photoTextures, setPhotoTextures] = useState<import('three').Texture[]>([]);
+
+  useEffect(() => {
+    const heroEl = document.getElementById('hero-video-section');
+    if (!heroEl) {
+      setHeroCovering(false);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => setHeroCovering(e.intersectionRatio > 0.75));
+      },
+      { threshold: [0, 0.75, 0.95] }
+    );
+    io.observe(heroEl);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     return scrollYProgress.on('change', (v) => { progressRef.current = v; });
