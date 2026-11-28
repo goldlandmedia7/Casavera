@@ -9,6 +9,7 @@ import Magnetic from "../components/react/Magnetic";
 import ChapterDots from "../components/react/ChapterDots";
 import InteractiveWorkflow from "../components/react/InteractiveWorkflow";
 import InteractiveMaterialAtelier from "../components/react/InteractiveMaterialAtelier";
+import LiveWorkProof from "../components/LiveWorkProof.astro";
 import SkiperCssLink from "../components/react/SkiperCssLink";
 import WalkthroughHUD from "../components/react/WalkthroughHUD";
 import SpatialHotspots from "../components/react/SpatialHotspots";
@@ -176,6 +177,9 @@ const serviceSchema = {
     <section id="materials" class="min-h-screen flex flex-col justify-center scroll-mt-24 py-12 sm:py-16" aria-label="Material Atelier">
       <InteractiveMaterialAtelier client:load />
     </section>
+
+    <!-- 05B · COMPLETED LIVE WORK PROOF -->
+    <LiveWorkProof dark={true} />
 
     <!-- 06 · FINAL SECTION -->
     <section id="begin" class="h-[120vh] sm:h-[140vh] flex flex-col justify-center items-center px-4 sm:px-8 md:px-16 text-center scroll-mt-24" aria-label="Outro">

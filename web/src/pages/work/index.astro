@@ -4,6 +4,7 @@ import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import ScrollLinkedContent from "../../components/react/ScrollLinkedContent";
+import LiveWorkProof from "../../components/LiveWorkProof.astro";
 import CTA from "../../components/CTA.astro";
 import { PROJECTS, WORK_CATEGORIES } from "../../data/projects";
 
@@ -30,6 +31,9 @@ const schema = {
       <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Work" }]} />
     </div>
   </CinematicVideoHero>
+
+  <!-- FEATURED COMPLETED LIVE WORK PROOF -->
+  <LiveWorkProof dark={true} />
 
   <section class="bg-paper text-ink px-5 md:px-10 py-16 md:py-20">
     <div class="max-w-7xl mx-auto">
