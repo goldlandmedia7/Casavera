@@ -122,21 +122,25 @@ function SceneContent({
     [THREE, marbleTex, walnutTex]
   );
 
-  // Human-eye-level CatmullRomCurve3 walkthrough: Living (matches Stage A) -> Dining -> Kitchen -> Gallery
+  // Human-eye-level CatmullRomCurve3 walkthrough:
+  // 0.00-0.64 (Ch 05): Grand Entrance -> Living Lounge -> Bespoke Kitchen -> Private Retreat
+  // 0.64-1.00 (Ch 06): Signature Pull-Back Reveal of the complete residence
   const { posCurve, lookCurve } = useMemo(() => {
     const posPoints = [
-      new THREE.Vector3(0.0, 1.65, 8.2),   // 0.00: Exact Stage A room-build-025 viewpoint
-      new THREE.Vector3(-0.3, 1.62, 4.2),  // 0.22: Step inside Living Salon past Verde armchairs
-      new THREE.Vector3(2.8, 1.62, 1.0),   // 0.46: Glide right toward Dining Salon
-      new THREE.Vector3(8.5, 1.60, -1.2),  // 0.70: Enter Bespoke Kitchen island
-      new THREE.Vector3(13.8, 1.62, -4.5), // 1.00: Settle in Private Lounge & Gallery
+      new THREE.Vector3(0.0, 1.65, 8.2),   // 0.00: Grand Entrance (matches Stage A frame-025)
+      new THREE.Vector3(-0.3, 1.62, 4.2),  // 0.20: Living Lounge
+      new THREE.Vector3(4.5, 1.62, 0.2),   // 0.42: Dining & Bespoke Kitchen approach
+      new THREE.Vector3(10.8, 1.60, -2.5), // 0.60: Bespoke Kitchen island
+      new THREE.Vector3(13.8, 1.62, -5.0), // 0.72: Private Retreat / Gallery
+      new THREE.Vector3(1.5, 2.35, 10.2),  // 1.00: Ch 06 Signature Pull-Back Reveal
     ];
     const lookPoints = [
-      new THREE.Vector3(0.0, 1.75, -5.8),  // Looking at Calacatta monolith + chandelier
-      new THREE.Vector3(0.8, 1.55, -5.2),  // Panning slightly right
-      new THREE.Vector3(6.8, 1.45, -2.5),  // Dining table & brass pendant
-      new THREE.Vector3(11.8, 1.45, -4.0), // Kitchen waterfall island
-      new THREE.Vector3(14.0, 1.55, -8.5), // Gallery feature wall
+      new THREE.Vector3(0.0, 1.75, -5.8),
+      new THREE.Vector3(0.8, 1.55, -5.2),
+      new THREE.Vector3(8.5, 1.45, -3.5),
+      new THREE.Vector3(12.2, 1.45, -4.5),
+      new THREE.Vector3(14.0, 1.55, -8.5),
+      new THREE.Vector3(2.2, 1.85, -4.5),
     ];
     return {
       posCurve: new THREE.CatmullRomCurve3(posPoints),

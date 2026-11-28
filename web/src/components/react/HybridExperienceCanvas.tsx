@@ -19,8 +19,8 @@ import InteriorScene from './InteriorScene';
 
 const STAGE_A_COUNT = 25;
 const STAGE_A_BASE = '/assets/casavera-reference/room-build/frame-';
-const STAGE_SPLIT = 0.48;
-const DISSOLVE_HALF = 0.03; // 0.45 -> 0.51 smooth dissolve
+const STAGE_SPLIT = 0.58;
+const DISSOLVE_HALF = 0.03; // 0.55 -> 0.61 smooth dissolve into Stage B walkthrough
 
 type FrameSource = ImageBitmap | HTMLImageElement;
 
