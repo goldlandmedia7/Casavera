@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CinematicVideoHero from "../components/CinematicVideoHero.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ExplodedArchitecture from "../components/react/ExplodedArchitecture";
@@ -11,7 +12,13 @@ import { SITE, PROCESS, WHY } from "../data/site";
   title="Studio — Design & Delivery Under One Roof | Casavera"
   description="Casavera Interiors is a Dubai design-and-delivery studio — interior design, architecture, turnkey fit-out and bespoke furniture by one accountable team."
 >
-  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
+  <!-- Blank Pure 3D Animation Hero (no content overlaid on top) -->
+  <CinematicVideoHero
+    pureVideo={true}
+    height="min-h-[75vh] md:min-h-[85vh]"
+  />
+
+  <section class="bg-ink text-paper px-5 md:px-10 py-16 md:py-20">
     <div class="max-w-7xl mx-auto">
       <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Studio" }]} />
       <p class="eyebrow text-brass-light mt-10 mb-4">Studio — Dubai, UAE</p>
