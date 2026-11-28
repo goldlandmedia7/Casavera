@@ -116,27 +116,29 @@ export default function CinematicScrollSection() {
     >
       {/* Sticky 100vh viewport */}
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
-        {/* 25-Frame Scroll-Synced Architectural Canvas */}
-        <ArchitecturalFrameSequence
-          urlBase="/casavera/room-build/frames/frame-"
-          startFrame={1}
-          endFrame={25}
-          extension=".webp"
-          scrollTargetRef={containerRef}
-          onFrameChange={(frame, p) => {
-            setActiveFrame(frame);
-            setProgress(p);
-          }}
-          ariaLabel="Progressive 25-frame transformation of a Casavera luxury Dubai living room from bare shell to furnished residence"
-          className="absolute inset-0 w-full h-full"
-        />
+        {/* 25-Frame Scroll-Synced Architectural Canvas (explicitly full-bleed absolute layer) */}
+        <div className="absolute inset-0 w-full h-full z-0">
+          <ArchitecturalFrameSequence
+            urlBase="/casavera/room-build/frames/frame-"
+            startFrame={1}
+            endFrame={25}
+            extension=".webp"
+            scrollTargetRef={containerRef}
+            onFrameChange={(frame, p) => {
+              setActiveFrame(frame);
+              setProgress(p);
+            }}
+            ariaLabel="Progressive 25-frame transformation of a Casavera luxury Dubai living room from bare shell to furnished residence"
+            className="w-full h-full"
+          />
+        </div>
 
         {/* Subtle editorial gradient scrims for legibility without hiding the room */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 z-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(14,41,32,0.78) 0%, rgba(14,41,32,0.14) 28%, rgba(14,41,32,0.12) 64%, rgba(14,41,32,0.88) 100%)',
+              'linear-gradient(180deg, rgba(14,41,32,0.58) 0%, rgba(14,41,32,0.04) 26%, rgba(14,41,32,0.04) 64%, rgba(14,41,32,0.78) 100%)',
           }}
         />
 

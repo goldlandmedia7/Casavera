@@ -266,8 +266,11 @@ export default function ArchitecturalFrameSequence({
     .toString()
     .padStart(3, '0')}${extension}`;
 
+  const posClass =
+    className.includes('absolute') || className.includes('fixed') ? '' : 'relative';
+
   return (
-    <div ref={localRef} className={`relative w-full h-full overflow-hidden bg-[#0E2920] ${className}`}>
+    <div ref={localRef} className={`${posClass} w-full h-full overflow-hidden bg-[#0E2920] ${className}`}>
       <img
         src={initialPreviewSrc}
         alt={ariaLabel}
