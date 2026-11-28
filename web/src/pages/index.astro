@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import HybridExperienceCanvas from "../components/react/HybridExperienceCanvas";
+import InteriorScene from "../components/react/InteriorScene";
 import ScrollAnimatedContent from "../components/react/ScrollAnimatedContent";
 import ScrollLinkedContent from "../components/react/ScrollLinkedContent";
 import ScrollProgressBar from "../components/react/ScrollProgressBar";
@@ -27,8 +27,8 @@ const serviceSchema = {
   description="Immersive 3D architectural walkthrough of Casavera Interiors projects."
   schema={serviceSchema}
 >
-  <!-- 3D SCROLLYTELLING BACKGROUND — Stage A (Habitat 25-frame) + Stage B (Poché 3D Walkthrough) -->
-  <HybridExperienceCanvas
+  <!-- 3D SCROLLYTELLING BACKGROUND — WebGL procedural interior (Three.js) -->
+  <InteriorScene
     client:load
     className="fixed inset-0 w-full h-full -z-10"
   />
@@ -45,7 +45,7 @@ const serviceSchema = {
       <ScrollLinkedContent client:load className="max-w-4xl mx-auto w-full text-center">
         <div class="inline-flex items-center gap-3 mb-6">
           <span class="h-px w-8 bg-brass/70"></span>
-          <span class="eyebrow text-brass-light tracking-[0.3em]">The Art of Transformation</span>
+          <span class="eyebrow text-brass-light tracking-[0.3em]">Dubai Architectural Atelier</span>
           <span class="h-px w-8 bg-brass/70"></span>
         </div>
 
@@ -63,7 +63,7 @@ const serviceSchema = {
         </h1>
 
         <p class="text-base sm:text-xl md:text-2xl font-light text-paper/85 leading-relaxed max-w-2xl mx-auto px-2">
-          From architectural vision to spatial living — watch the residence assemble layer by layer, then walk inside.
+          Scroll to move through the 3D architectural sequence — craft, precision engineering, and turnkey delivery.
         </p>
 
         <a
@@ -151,10 +151,10 @@ const serviceSchema = {
           <span class="h-px w-8 bg-brass/70"></span>
         </div>
         <h2 class="text-3xl sm:text-5xl md:text-7xl font-display text-paper mb-4 sm:mb-6 leading-tight">
-          Let's build something worth keeping.
+          Ready to Shape Your Space?
         </h2>
         <p class="text-paper/80 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 px-2">
-          Ready to shape your space? Book a private consultation at our Dubai atelier or request a confidential discussion.
+          Book a private consultation at our Dubai atelier or request a confidential discussion.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center w-full sm:w-auto px-4">
