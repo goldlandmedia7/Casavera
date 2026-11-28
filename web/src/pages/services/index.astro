@@ -3,6 +3,8 @@ import Layout from "../../layouts/Layout.astro";
 import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import SectionHead from "../../components/SectionHead.astro";
+import ArchitecturalFrameSequence from "../../components/react/ArchitecturalFrameSequence";
+import MaterialShowcase from "../../components/react/MaterialShowcase";
 import CTA from "../../components/CTA.astro";
 import { SERVICES } from "../../data/services";
 ---
@@ -38,6 +40,71 @@ import { SERVICES } from "../../data/services";
             <span class="text-xs font-bold tracking-[0.18em]">EXPLORE →</span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGETED DISCIPLINE VISUALS (Scroll-synced excerpts) -->
+  <section class="bg-[#0E2920] text-[#F7F4EC] px-5 md:px-10 py-20 md:py-28 border-y border-[#C6A15B]/25" aria-label="Targeted service sequences">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-14 max-w-2xl">
+        <p class="text-[11px] tracking-[0.28em] uppercase text-[#E2C891] mb-3">Visual Disciplines</p>
+        <h2 class="font-display text-3xl md:text-5xl leading-tight mb-4">From bare shell to bespoke detail.</h2>
+        <p class="text-[#F7F4EC]/75 font-light leading-relaxed">
+          Each discipline intervenes at a precise stage of the build — scroll to inspect how structure, joinery and lighting converge.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
+        <div class="border border-[#C6A15B]/30 bg-[#123328]/60 p-5">
+          <div class="aspect-video w-full mb-4 overflow-hidden border border-[#C6A15B]/20">
+            <ArchitecturalFrameSequence
+              client:visible
+              startFrame={1}
+              endFrame={10}
+              ariaLabel="Interior architecture: bare structural shell to marble and walnut framing"
+            />
+          </div>
+          <p class="text-[10px] tracking-[0.24em] uppercase text-[#C6A15B] mb-1">Frames 01 — 10</p>
+          <h3 class="font-display text-2xl mb-2">Interior Architecture</h3>
+          <p class="text-sm text-[#F7F4EC]/75 leading-relaxed">Proportion, openings, staircases and structural sightlines resolved before finishes.</p>
+        </div>
+
+        <div class="border border-[#C6A15B]/30 bg-[#123328]/60 p-5">
+          <div class="aspect-video w-full mb-4 overflow-hidden border border-[#C6A15B]/20">
+            <ArchitecturalFrameSequence
+              client:visible
+              startFrame={8}
+              endFrame={16}
+              ariaLabel="Bespoke furniture and Canaletto walnut joinery installation"
+            />
+          </div>
+          <p class="text-[10px] tracking-[0.24em] uppercase text-[#C6A15B] mb-1">Frames 08 — 16</p>
+          <h3 class="font-display text-2xl mb-2">Bespoke Furniture & Joinery</h3>
+          <p class="text-sm text-[#F7F4EC]/75 leading-relaxed">Fluted Canaletto walnut panelling, concealed doors and custom-scaled seating.</p>
+        </div>
+
+        <div class="border border-[#C6A15B]/30 bg-[#123328]/60 p-5">
+          <div class="aspect-video w-full mb-4 overflow-hidden border border-[#C6A15B]/20">
+            <ArchitecturalFrameSequence
+              client:visible
+              startFrame={16}
+              endFrame={25}
+              ariaLabel="Architectural lighting design, brass luminaires and final styling"
+            />
+          </div>
+          <p class="text-[10px] tracking-[0.24em] uppercase text-[#C6A15B] mb-1">Frames 16 — 25</p>
+          <h3 class="font-display text-2xl mb-2">Lighting & Detailing</h3>
+          <p class="text-sm text-[#F7F4EC]/75 leading-relaxed">Sculptural champagne-brass pendants, cove grazing and final art curation.</p>
+        </div>
+      </div>
+
+      <div class="border-t border-[#C6A15B]/25 pt-16">
+        <div class="mb-10 max-w-2xl">
+          <p class="text-[11px] tracking-[0.28em] uppercase text-[#E2C891] mb-3">Material Selection</p>
+          <h2 class="font-display text-3xl md:text-4xl">The Casavera Material Palette</h2>
+        </div>
+        <MaterialShowcase client:visible />
       </div>
     </div>
   </section>

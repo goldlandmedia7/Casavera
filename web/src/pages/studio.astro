@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import SectionHead from "../components/SectionHead.astro";
-import ConceptVisual from "../components/ConceptVisual.astro";
+import ExplodedArchitecture from "../components/react/ExplodedArchitecture";
 import CTA from "../components/CTA.astro";
 import { SITE, PROCESS, WHY } from "../data/site";
 ---
@@ -42,6 +42,8 @@ import { SITE, PROCESS, WHY } from "../data/site";
       </div>
     </div>
   </section>
+
+  <ExplodedArchitecture client:visible />
 
   <section class="bg-pine text-paper px-5 md:px-10 py-16 md:py-24">
     <div class="max-w-7xl mx-auto">

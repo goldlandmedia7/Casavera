@@ -8,8 +8,16 @@ import { SITE } from "../data/site";
   title="Contact — Book a Consultation | Casavera Interiors, Dubai"
   description="Book a consultation with Casavera Interiors — interior design, architecture, fit-out and bespoke furniture in Dubai. Tell us about your space."
 >
-  <section class="bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
-    <div class="max-w-7xl mx-auto">
+  <section class="relative overflow-hidden bg-ink text-paper px-5 md:px-10 pt-36 pb-20">
+    <img
+      src="/casavera/room-build/frames/frame-025.webp"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover opacity-[0.12] pointer-events-none"
+      loading="eager"
+      decoding="async"
+    />
+    <div class="relative z-10 max-w-7xl mx-auto">
       <Breadcrumbs dark items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
       <p class="eyebrow text-brass-light mt-10 mb-4">Contact</p>
       <h1 class="text-4xl md:text-6xl font-display leading-[1.05] max-w-3xl mb-6">Tell us how the space should live.</h1>

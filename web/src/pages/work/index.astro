@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import ScrollLinkedContent from "../../components/react/ScrollLinkedContent";
 import CTA from "../../components/CTA.astro";
 import { PROJECTS, WORK_CATEGORIES } from "../../data/projects";
 
@@ -48,8 +49,10 @@ const schema = {
 
       <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
         {PROJECTS.map((p, i) => (
-          <div data-cats={p.category.join("|")} class="project-item">
-            <ProjectCard project={p} stagger={i % 2 === 1} />
+          <div data-cats={p.category.join("|")} class="project-item transition-transform duration-500 hover:-translate-y-1">
+            <ScrollLinkedContent client:visible>
+              <ProjectCard project={p} stagger={i % 2 === 1} />
+            </ScrollLinkedContent>
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import CinematicVideoHero from "../../components/CinematicVideoHero.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import FaqList from "../../components/FaqList.astro";
-import ConceptVisual from "../../components/ConceptVisual.astro";
+import ArchitecturalFrameSequence from "../../components/react/ArchitecturalFrameSequence";
 import CTA from "../../components/CTA.astro";
 import { SERVICES } from "../../data/services";
 import { PROJECTS } from "../../data/projects";
@@ -18,6 +18,18 @@ const { slug } = Astro.props;
 const service = SERVICES.find((s) => s.slug === slug)!;
 const relatedProjects = PROJECTS.slice(0, 2);
 const relatedArticles = ARTICLES.slice(0, 2);
+
+const frameRangeMap: Record<string, [number, number]> = {
+  "interior-architecture": [1, 10],
+  "architecture": [1, 10],
+  "fit-out": [6, 16],
+  "bespoke-furniture": [8, 18],
+  "lighting-design": [15, 25],
+  "interior-design": [10, 25],
+  "renovation": [1, 25],
+  "landscape-design": [14, 25],
+};
+const [startFrame, endFrame] = frameRangeMap[service.slug] ?? [1, 25];
 
 const schema = {
   "@context": "https://schema.org",
@@ -49,8 +61,15 @@ const schema = {
         {service.intro.map((p) => (
           <p class="text-ink/75 leading-relaxed mb-5 text-lg font-light">{p}</p>
         ))}
-        <ConceptVisual label={`${service.title} — illustrative concept visual`} light arch="arch" ratio="aspect-[16/10]" />
-        <p class="text-xs tracking-[0.16em] uppercase text-ink/45 mt-3 mb-12">Illustrative concept visual</p>
+        <div class="aspect-video w-full border border-brass/30 overflow-hidden shadow-lg mb-2">
+          <ArchitecturalFrameSequence
+            client:visible
+            startFrame={startFrame}
+            endFrame={endFrame}
+            ariaLabel={`${service.title} — scroll-linked architectural sequence (frames ${startFrame} to ${endFrame})`}
+          />
+        </div>
+        <p class="text-xs tracking-[0.16em] uppercase text-ink/45 mt-3 mb-12">Scroll-linked study · Frames {startFrame}–{endFrame}</p>
 
         <h2 class="text-2xl md:text-3xl font-display mb-6">What we do</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-12">

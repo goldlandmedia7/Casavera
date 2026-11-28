@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import CinematicVideoHero from "../components/CinematicVideoHero.astro";
+import CinematicScrollSection from "../components/react/CinematicScrollSection";
+import MaterialShowcase from "../components/react/MaterialShowcase";
+import FinalBrandReveal from "../components/react/FinalBrandReveal";
 import ProjectCard from "../components/ProjectCard.astro";
 import SectionHead from "../components/SectionHead.astro";
 import CTA from "../components/CTA.astro";
@@ -38,33 +40,18 @@ const serviceSchema = {
   description="Dubai studio for interior design, architecture, turnkey fit-out and bespoke furniture — villas, workplaces and hospitality by one team."
   schema={serviceSchema}
 >
-  <!-- 3D scrollytelling (Desktopmode) removed for now — see restore note at top of file. -->
+  <!-- PRIMARY 3D SCROLLTELLING EXPERIENCE (25-frame architectural transformation) -->
+  <CinematicScrollSection client:load />
 
-  <!-- HERO — reusable combined cinematic video background (clips A+B loop) -->
-  <CinematicVideoHero
-    eyebrow="Interior Design · Architecture · Fit-Out · Furniture — Dubai"
-    title="Spaces With Intent."
-    description="Interior architecture, design and turnkey execution for considered spaces across Dubai."
-  >
-    <div slot="actions" class="flex flex-col sm:flex-row gap-4 mt-12">
-      <a href="/contact" class="px-8 py-4 text-sm font-bold tracking-widest transition-colors inline-block text-center bg-paper text-ink hover:bg-brass hover:text-ink">START A PROJECT</a>
-      <a href="/work" class="px-8 py-4 text-sm font-bold tracking-widest transition-colors inline-block text-center border border-paper/40 text-paper hover:bg-paper hover:text-ink">VIEW OUR WORK</a>
-    </div>
-  </CinematicVideoHero>
-
-  <!-- 02 · BRAND POSITIONING -->
-  <section class="min-h-[70vh] py-28 px-5 md:px-10 bg-ink text-paper flex items-center relative z-20" aria-label="Positioning">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="eyebrow eyebrow-muted mb-10">Interior Architecture · Design · Fit-Out</h2>
-      <p class="text-4xl md:text-6xl font-display leading-[1.08] mb-8">
-        A space is never only what you see.
-      </p>
-      <p class="text-xl md:text-2xl font-light opacity-80 leading-relaxed max-w-2xl">
-        It is proportion.<br />
-        Material.<br />
-        Light.<br />
-        Movement.<br />
-      </p>
+  <!-- 02 · BRAND POSITIONING & MATERIAL ATELIER -->
+  <section class="py-24 px-5 md:px-10 bg-paper text-ink relative z-20" aria-label="Material Atelier">
+    <div class="max-w-7xl mx-auto">
+      <SectionHead
+        eyebrow="The Material Atelier"
+        title="Four honest materials, composed in daylight."
+        text="Calacatta Oro marble, hand-brushed champagne brass, Canaletto walnut and Verde Imperial velvet — sampled in real Gulf light before a single slab is ordered."
+      />
+      <MaterialShowcase client:visible />
     </div>
   </section>
 
@@ -330,13 +317,7 @@ const serviceSchema = {
       </div>
     </section>
 
-    <!-- 22 · CONSULTATION CTA -->
-    <CTA
-      eyebrow="Consultation"
-      title="Tell us how the space should live."
-      text="A first conversation costs nothing and commits you to nothing. We listen, assess honestly — including whether we are the right team — and propose a scope you can trust."
-      primary={{ label: "BOOK A CONSULTATION", href: "/contact" }}
-      secondary={{ label: "BROWSE THE WORK", href: "/work" }}
-    />
+    <!-- 22 · FINAL BRAND STATEMENT -->
+    <FinalBrandReveal client:visible />
   </div>
 </Layout>
