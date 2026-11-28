@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 /**
  * Interactive 3D Walkthrough HUD:
  * - Draggable & clickable Champagne Gold timeline scrubber
- * - Auto-Tour Play/Pause glide mode (stops cleanly on user wheel/touch)
+ * - Delta-time normalized Auto-Tour glide (zero layout thrashing, disables smooth-scroll conflict)
  * - Live architectural frame & depth percentage telemetry
  */
 export default function WalkthroughHUD() {
@@ -27,33 +27,55 @@ export default function WalkthroughHUD() {
     return () => window.removeEventListener('casavera:frame', onFrame);
   }, []);
 
-  // Auto-Tour smooth glide
+  // Delta-time smooth Auto-Tour glide without `scroll-behavior: smooth` interference
   useEffect(() => {
     if (!autoTour) return;
     let rafId: number;
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = 'auto';
+
+    const footer = document.querySelector('footer');
+    let maxScroll = Math.max(
+      0,
+      htmlEl.scrollHeight - window.innerHeight - (footer ? footer.offsetHeight : 0)
+    );
+    let scrollPos = window.scrollY;
+    let prevTime = performance.now();
+
+    const updateBounds = () => {
+      maxScroll = Math.max(
+        0,
+        htmlEl.scrollHeight - window.innerHeight - (footer ? footer.offsetHeight : 0)
+      );
+    };
     const stopTour = () => setAutoTour(false);
 
+    window.addEventListener('resize', updateBounds, { passive: true });
     window.addEventListener('wheel', stopTour, { passive: true, once: true });
     window.addEventListener('touchstart', stopTour, { passive: true, once: true });
 
-    const step = () => {
-      const footer = document.querySelector('footer');
-      const maxScroll =
-        document.documentElement.scrollHeight -
-        window.innerHeight -
-        (footer ? footer.offsetHeight : 0);
+    const speedPxPerSec = 175;
 
-      if (window.scrollY >= maxScroll - 2) {
+    const step = (now: number) => {
+      const dt = Math.min(0.05, (now - prevTime) / 1000);
+      prevTime = now;
+
+      scrollPos += speedPxPerSec * dt;
+      if (scrollPos >= maxScroll) {
+        window.scrollTo(0, maxScroll);
         setAutoTour(false);
         return;
       }
-      window.scrollBy({ top: 3.2, behavior: 'instant' as ScrollBehavior });
+      window.scrollTo(0, scrollPos);
       rafId = requestAnimationFrame(step);
     };
 
     rafId = requestAnimationFrame(step);
     return () => {
       cancelAnimationFrame(rafId);
+      htmlEl.style.scrollBehavior = prevBehavior;
+      window.removeEventListener('resize', updateBounds);
       window.removeEventListener('wheel', stopTour);
       window.removeEventListener('touchstart', stopTour);
     };
@@ -71,7 +93,11 @@ export default function WalkthroughHUD() {
         window.innerHeight -
         (footer ? footer.offsetHeight : 0)
     );
-    window.scrollTo({ top: ratio * maxScroll, behavior: 'instant' as ScrollBehavior });
+    const htmlEl = document.documentElement;
+    const prev = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = 'auto';
+    window.scrollTo(0, ratio * maxScroll);
+    htmlEl.style.scrollBehavior = prev;
   };
 
   useEffect(() => {
@@ -129,7 +155,6 @@ export default function WalkthroughHUD() {
             className="h-full bg-brass transition-[width] duration-75"
             style={{ width: `${pct}%` }}
           />
-          {/* Chapter tick marks */}
           {[0, 18, 38, 58, 78, 96].map((mark) => (
             <span
               key={mark}

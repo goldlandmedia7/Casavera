@@ -13,13 +13,24 @@ interface FrameSequenceProps {
   className?: string;
 }
 
+type FrameSource = ImageBitmap | HTMLImageElement;
+
+function isReadyFrame(src: FrameSource | undefined): src is FrameSource {
+  if (!src) return false;
+  if (typeof ImageBitmap !== 'undefined' && src instanceof ImageBitmap) {
+    return src.width > 0 && src.height > 0;
+  }
+  const img = src as HTMLImageElement;
+  return img.complete && img.naturalWidth > 0;
+}
+
 /**
- * Deep-module 3D frame sequence engine:
- * - Two-tier priority preloading (keyframes first, then dense backfill)
- * - Nearest-loaded-frame fallback so fast scrubbing never stalls
- * - High-DPI physical pixel canvas rendering with ResizeObserver
- * - Subtle 3D cursor parallax depth response
- * - Broadcasts `casavera:frame` telemetry for HUD & SpatialHotspots sync
+ * High-FPS 3D frame sequence engine:
+ * - Off-main-thread `img.decode()` + `ImageBitmap` pre-decoding (zero drawImage stutter)
+ * - Two-tier priority loading (keyframes first, dense backfill second)
+ * - GPU-composited `translate3d` cursor parallax (zero canvas redraws on mouse move)
+ * - Cached scroll bounds (zero layout thrashing during scroll / Auto Tour)
+ * - Delta-time normalized exponential smoothing (locked smoothness across 60Hz/120Hz)
  */
 export default function FrameSequenceCanvas({
   desktopFrameCount,
@@ -33,8 +44,11 @@ export default function FrameSequenceCanvas({
   className = '',
 }: FrameSequenceProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<(HTMLImageElement | undefined)[]>([]);
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const framesRef = useRef<(FrameSource | undefined)[]>([]);
   const totalFramesRef = useRef<number>(0);
+  const maxProgressRef = useRef<number>(1);
+  const canvasSizeRef = useRef({ w: 0, h: 0 });
   const [loaded, setLoaded] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -43,30 +57,20 @@ export default function FrameSequenceCanvas({
   const lastDrawnFrame = useRef(-1);
   const rafRef = useRef<number | undefined>(undefined);
 
-  // Subtle 3D cursor parallax state (smoothed in rAF loop)
-  const targetParallax = useRef({ x: 0, y: 0 });
-  const currentParallax = useRef({ x: 0, y: 0 });
-
-  const findNearestLoaded = useCallback((target: number): HTMLImageElement | null => {
-    const imgs = imagesRef.current;
+  const findNearestLoaded = useCallback((target: number): FrameSource | null => {
+    const imgs = framesRef.current;
     const len = imgs.length;
     if (len === 0) return null;
 
     const clamped = Math.max(0, Math.min(len - 1, target));
     const exact = imgs[clamped];
-    if (exact && exact.complete && exact.naturalWidth > 0) return exact;
+    if (isReadyFrame(exact)) return exact;
 
     for (let offset = 1; offset < len; offset++) {
       const right = clamped + offset;
-      if (right < len) {
-        const imgR = imgs[right];
-        if (imgR && imgR.complete && imgR.naturalWidth > 0) return imgR;
-      }
+      if (right < len && isReadyFrame(imgs[right])) return imgs[right]!;
       const left = clamped - offset;
-      if (left >= 0) {
-        const imgL = imgs[left];
-        if (imgL && imgL.complete && imgL.naturalWidth > 0) return imgL;
-      }
+      if (left >= 0 && isReadyFrame(imgs[left])) return imgs[left]!;
     }
     return null;
   }, []);
@@ -78,15 +82,11 @@ export default function FrameSequenceCanvas({
       const ctx = canvas.getContext('2d', { alpha: false });
       if (!ctx) return;
 
-      const img = findNearestLoaded(frameIndex);
-      if (!img) return;
+      const src = findNearestLoaded(frameIndex);
+      if (!src) return;
 
-      const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2.5) : 1;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      const targetW = Math.round(rect.width * dpr);
-      const targetH = Math.round(rect.height * dpr);
+      const { w: targetW, h: targetH } = canvasSizeRef.current;
+      if (targetW === 0 || targetH === 0) return;
 
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
@@ -94,38 +94,77 @@ export default function FrameSequenceCanvas({
       }
 
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = 'medium';
 
-      // Slight 1.025 overscan allows smooth cursor parallax without edge gaps
-      const overscan = 1.025;
-      const scale = Math.max(targetW / img.width, targetH / img.height) * overscan;
-      const drawW = img.width * scale;
-      const drawH = img.height * scale;
-      const maxShiftX = (drawW - targetW) * 0.45;
-      const maxShiftY = (drawH - targetH) * 0.45;
+      const scale = Math.max(targetW / src.width, targetH / src.height);
+      const drawW = src.width * scale;
+      const drawH = src.height * scale;
+      const x = (targetW - drawW) * 0.5;
+      const y = (targetH - drawH) * 0.5;
 
-      const x = (targetW - drawW) / 2 - currentParallax.current.x * maxShiftX;
-      const y = (targetH - drawH) / 2 - currentParallax.current.y * maxShiftY;
-
-      ctx.drawImage(img, x, y, drawW, drawH);
+      ctx.drawImage(src, x, y, drawW, drawH);
     },
     [findNearestLoaded]
   );
 
-  // Two-tier priority image loader
+  // Cache scroll bounds & canvas physical dimensions without layout thrashing during scroll
+  useEffect(() => {
+    const updateMetrics = () => {
+      const canvas = canvasRef.current;
+      if (canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const rect = canvas.getBoundingClientRect();
+        canvasSizeRef.current = {
+          w: Math.round(rect.width * dpr),
+          h: Math.round(rect.height * dpr),
+        };
+      }
+      const H = document.documentElement.scrollHeight;
+      const h = window.innerHeight;
+      const footer = document.querySelector('footer');
+      const F = footer ? footer.offsetHeight : 0;
+      if (H - h > 0) {
+        maxProgressRef.current = Math.max(0.1, 1 - F / (H - h));
+      }
+    };
+
+    updateMetrics();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateMetrics) : null;
+    if (ro && canvasRef.current) ro.observe(canvasRef.current);
+    window.addEventListener('resize', updateMetrics, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', updateMetrics);
+    };
+  }, []);
+
+  // Two-tier priority image loader with off-main-thread decode + ImageBitmap
   useEffect(() => {
     let isMounted = true;
     const mediaQuery = window.matchMedia('(min-width: 1025px)');
 
-    const loadSingleFrame = (base: string, index: number): Promise<HTMLImageElement | undefined> =>
-      new Promise((resolve) => {
-        const padded = index.toString().padStart(3, '0');
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = `${base}${padded}${extension}`;
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(undefined);
+    const loadSingleFrame = async (base: string, index: number): Promise<FrameSource | undefined> => {
+      const padded = index.toString().padStart(3, '0');
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = `${base}${padded}${extension}`;
+
+      const ok = await new Promise<boolean>((resolve) => {
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
       });
+      if (!ok || !isMounted) return undefined;
+
+      try {
+        if ('decode' in img) await img.decode();
+        if (typeof createImageBitmap === 'function') {
+          return await createImageBitmap(img);
+        }
+      } catch {
+        // Fallback to decoded HTMLImageElement
+      }
+      return img;
+    };
 
     const loadImages = async (isDesktop: boolean) => {
       let count = mobileFrameCount;
@@ -151,13 +190,17 @@ export default function FrameSequenceCanvas({
       }
 
       setLoaded(false);
-      imagesRef.current = new Array(count);
+      // Close any previous ImageBitmaps cleanly
+      framesRef.current.forEach((f) => {
+        if (typeof ImageBitmap !== 'undefined' && f instanceof ImageBitmap) f.close();
+      });
+      framesRef.current = new Array(count);
       totalFramesRef.current = count;
       lastDrawnFrame.current = -1;
 
-      const firstImg = await loadSingleFrame(base, 0);
+      const firstFrame = await loadSingleFrame(base, 0);
       if (!isMounted) return;
-      if (firstImg) imagesRef.current[0] = firstImg;
+      if (firstFrame) framesRef.current[0] = firstFrame;
       setLoaded(true);
       drawFrame(0);
 
@@ -173,10 +216,10 @@ export default function FrameSequenceCanvas({
         const worker = async () => {
           while (cursor < indices.length && isMounted) {
             const idx = indices[cursor++];
-            const img = await loadSingleFrame(base, idx);
-            if (isMounted && img) {
-              imagesRef.current[idx] = img;
-              if (Math.abs(Math.round(currentFrame.current) - idx) <= 2) {
+            const frame = await loadSingleFrame(base, idx);
+            if (isMounted && frame) {
+              framesRef.current[idx] = frame;
+              if (Math.abs(Math.round(currentFrame.current) - idx) <= 1) {
                 drawFrame(Math.round(currentFrame.current));
               }
             }
@@ -187,7 +230,7 @@ export default function FrameSequenceCanvas({
 
       await runPool(keyframeIndices, 6);
       if (!isMounted) return;
-      await runPool(fillIndices, 8);
+      await runPool(fillIndices, 6);
     };
 
     const handleChange = (e: MediaQueryListEvent | MediaQueryList) => {
@@ -214,71 +257,69 @@ export default function FrameSequenceCanvas({
     drawFrame,
   ]);
 
-  // Subtle 3D cursor parallax listener (desktop)
+  // GPU-composited 3D cursor parallax (zero 2D canvas redraws!)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafParallax: number | undefined;
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.07;
+      cy += (ty - cy) * 0.07;
+      if (parallaxRef.current) {
+        parallaxRef.current.style.transform = `translate3d(${(-cx * 14).toFixed(2)}px, ${(-cy * 10).toFixed(2)}px, 0) scale(1.03)`;
+      }
+      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+        rafParallax = requestAnimationFrame(tick);
+      } else {
+        rafParallax = undefined;
+      }
+    };
+
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      targetParallax.current = { x: nx, y: ny };
+      tx = (e.clientX / window.innerWidth) * 2 - 1;
+      ty = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!rafParallax) rafParallax = requestAnimationFrame(tick);
     };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onPointerMove);
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      if (rafParallax) cancelAnimationFrame(rafParallax);
+    };
   }, []);
 
-  // Redraw crisply on viewport resize
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => {
-      if (loaded) drawFrame(Math.round(currentFrame.current));
-    });
-    ro.observe(canvas);
-    return () => ro.disconnect();
-  }, [loaded, drawFrame]);
-
-  // Map scroll progress to target frame
+  // Map scroll progress to target frame (zero layout reads!)
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     const count = totalFramesRef.current;
     if (!loaded || count === 0) return;
-
-    let maxProgress = 1;
-    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-      const H = document.documentElement.scrollHeight;
-      const h = window.innerHeight;
-      const footer = document.querySelector('footer');
-      const F = footer ? footer.offsetHeight : 0;
-      if (H - h > 0) {
-        maxProgress = Math.max(0.1, 1 - F / (H - h));
-      }
-    }
-
+    const maxProgress = maxProgressRef.current;
     const normalizedProgress = maxProgress > 0 ? Math.min(1, latest / maxProgress) : latest;
     targetFrame.current = Math.min(count - 1, Math.max(0, normalizedProgress * (count - 1)));
   });
 
-  // Smooth cinematic lerp loop + parallax + HUD telemetry broadcast
+  // Delta-time normalized smooth cinematic loop
   useEffect(() => {
     if (!loaded) return;
+    let prevTime = performance.now();
 
-    const renderLoop = () => {
-      currentFrame.current += (targetFrame.current - currentFrame.current) * 0.085;
-      const dx = targetParallax.current.x - currentParallax.current.x;
-      const dy = targetParallax.current.y - currentParallax.current.y;
-      const parallaxMoved = Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002;
-      currentParallax.current.x += dx * 0.06;
-      currentParallax.current.y += dy * 0.06;
+    const renderLoop = (now: number) => {
+      const dt = Math.min(0.05, (now - prevTime) / 1000);
+      prevTime = now;
+
+      // Smooth frame-rate independent exponential damping
+      const alpha = 1 - Math.exp(-9.5 * dt);
+      currentFrame.current += (targetFrame.current - currentFrame.current) * alpha;
 
       const frameToDraw = Math.round(currentFrame.current);
-      const frameChanged = frameToDraw !== lastDrawnFrame.current;
-
-      if (frameChanged || parallaxMoved) {
+      if (frameToDraw !== lastDrawnFrame.current) {
         drawFrame(frameToDraw);
-      }
-
-      if (frameChanged) {
         lastDrawnFrame.current = frameToDraw;
+
         const total = totalFramesRef.current || 1;
         window.dispatchEvent(
           new CustomEvent('casavera:frame', {
@@ -301,12 +342,18 @@ export default function FrameSequenceCanvas({
   }, [loaded, drawFrame]);
 
   return (
-    <div className={`pointer-events-none ${className}`}>
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full object-cover"
-        style={{ filter: 'brightness(0.96) contrast(1.06) saturate(1.03)' }}
-      />
+    <div className={`pointer-events-none overflow-hidden ${className}`}>
+      <div
+        ref={parallaxRef}
+        className="w-full h-full will-change-transform"
+        style={{ transform: 'translate3d(0, 0, 0) scale(1.03)' }}
+      >
+        <canvas
+          ref={canvasRef}
+          className="w-full h-full object-cover"
+          style={{ filter: 'brightness(0.96) contrast(1.06) saturate(1.03)' }}
+        />
+      </div>
 
       {/* Adaptive Deep Forest / Warm Alabaster atmospheric scrim */}
       <div className="absolute inset-0 canvas-scrim" />
