@@ -33,10 +33,10 @@ const serviceSchema = {
     className="fixed inset-0 w-full h-full -z-10"
   />
 
-  <!-- BLANK OPENING HERO — Pure 3D Animation Video (with left & right Casavera corner marks) -->
+  <!-- BLANK OPENING HERO — Pure 3D Animation Video (with responsive left & right Casavera corner marks) -->
   <section
     id="hero-video-section"
-    class="relative z-[45] h-screen w-full overflow-hidden bg-[#0E2920]"
+    class="relative z-[45] h-screen h-[100svh] w-full overflow-hidden bg-[#0E2920]"
     aria-label="Casavera 3D Animation Showcase"
   >
     <video
@@ -51,37 +51,37 @@ const serviceSchema = {
       class="w-full h-full object-cover block"
     ></video>
 
-    <!-- Left Casavera Atelier mark (aligned with right badge, anchored ONLY inside this hero video section) -->
+    <!-- Left Casavera Atelier mark (responsive mobile/desktop, anchored ONLY inside this hero video section) -->
     <div
-      class="absolute bottom-[78px] left-3 sm:bottom-[94px] sm:left-6 z-20 flex items-center gap-3 px-4 py-3 bg-[#0E2920] border border-[#C6A15B]/55 shadow-2xl min-w-[230px]"
+      class="absolute bottom-[68px] left-2.5 sm:bottom-[94px] sm:left-6 z-20 flex items-center gap-2 sm:gap-3 px-2.5 py-2 sm:px-4 sm:py-3 bg-[#0E2920] border border-[#C6A15B]/55 shadow-2xl max-w-[calc(50%-14px)] sm:max-w-none sm:min-w-[230px]"
     >
       <img
         src="/logo-mark.png"
         alt="Casavera Interiors"
         width="40"
         height="40"
-        class="h-10 w-10 object-cover border border-[#C6A15B]/45 shrink-0"
+        class="h-7 w-7 sm:h-10 sm:w-10 object-cover border border-[#C6A15B]/45 shrink-0"
       />
-      <div class="flex flex-col leading-none">
-        <span class="font-display tracking-[0.26em] text-sm text-[#F7F4EC]">CASAVERA</span>
-        <span class="text-[9px] tracking-[0.3em] uppercase text-[#E2C891] mt-1">Interiors · Dubai</span>
+      <div class="flex flex-col leading-none min-w-0">
+        <span class="font-display tracking-[0.18em] sm:tracking-[0.26em] text-xs sm:text-sm text-[#F7F4EC] truncate">CASAVERA</span>
+        <span class="text-[7px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] uppercase text-[#E2C891] mt-0.5 sm:mt-1 truncate">Interiors · Dubai</span>
       </div>
     </div>
 
     <!-- Right Casavera Atelier mark (covers bottom-right Gemini star watermark, clears WhatsApp button) -->
     <div
-      class="absolute bottom-[78px] right-3 sm:bottom-[94px] sm:right-6 z-20 flex items-center gap-3 px-4 py-3 bg-[#0E2920] border border-[#C6A15B]/55 shadow-2xl min-w-[230px]"
+      class="absolute bottom-[68px] right-2.5 sm:bottom-[94px] sm:right-6 z-20 flex items-center gap-2 sm:gap-3 px-2.5 py-2 sm:px-4 sm:py-3 bg-[#0E2920] border border-[#C6A15B]/55 shadow-2xl max-w-[calc(50%-14px)] sm:max-w-none sm:min-w-[230px]"
     >
       <img
         src="/logo-mark.png"
         alt="Casavera Interiors"
         width="40"
         height="40"
-        class="h-10 w-10 object-cover border border-[#C6A15B]/45 shrink-0"
+        class="h-7 w-7 sm:h-10 sm:w-10 object-cover border border-[#C6A15B]/45 shrink-0"
       />
-      <div class="flex flex-col leading-none">
-        <span class="font-display tracking-[0.26em] text-sm text-[#F7F4EC]">CASAVERA</span>
-        <span class="text-[9px] tracking-[0.3em] uppercase text-[#E2C891] mt-1">Interiors · Dubai</span>
+      <div class="flex flex-col leading-none min-w-0">
+        <span class="font-display tracking-[0.18em] sm:tracking-[0.26em] text-xs sm:text-sm text-[#F7F4EC] truncate">CASAVERA</span>
+        <span class="text-[7px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] uppercase text-[#E2C891] mt-0.5 sm:mt-1 truncate">Interiors · Dubai</span>
       </div>
     </div>
   </section>
