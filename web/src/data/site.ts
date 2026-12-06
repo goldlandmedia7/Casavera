@@ -1,14 +1,14 @@
 export const SITE = {
   name: "Casavera Interiors",
   tagline: "Spaces With Intent.",
-  url: "https://casavera-interiors.ae",
+  url: "https://casaverainteriors.ae",
   locale: "en-AE",
   city: "Dubai",
   country: "United Arab Emirates",
-  email: "hello@casavera-interiors.ae",
-  phone: "+971 50 000 0000",
-  phoneHref: "tel:+971500000000",
-  whatsapp: "https://wa.me/971500000000",
+  email: "sales.casaverainteriors@gmail.com",
+  phone: "+971 50 236 4101",
+  phoneHref: "tel:+971502364101",
+  whatsapp: "https://wa.me/971502364101",
   address: "Dubai, United Arab Emirates",
   // Service areas — where Casavera genuinely serves. Project presence is never fabricated on project pages.
   areas: [
