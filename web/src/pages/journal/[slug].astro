@@ -20,14 +20,14 @@ const schema = [
     headline: article.title,
     description: article.excerpt,
     datePublished: article.date,
-    author: { "@type": "Organization", name: "Casavera Interiors", url: "https://casaverainteriors.ae" },
+    author: { "@type": "Organization", name: "Casavera Interiors", url: "https://www.casaverainteriors.ae" },
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://casaverainteriors.ae/" },
-      { "@type": "ListItem", position: 2, name: "Journal", item: "https://casaverainteriors.ae/journal" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.casaverainteriors.ae/" },
+      { "@type": "ListItem", position: 2, name: "Journal", item: "https://www.casaverainteriors.ae/journal" },
       { "@type": "ListItem", position: 3, name: article.title },
     ],
   },

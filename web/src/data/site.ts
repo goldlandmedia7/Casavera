@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Casavera Interiors",
   tagline: "Spaces With Intent.",
-  url: "https://casaverainteriors.ae",
+  url: "https://www.casaverainteriors.ae",
   locale: "en-AE",
   city: "Dubai",
   country: "United Arab Emirates",
